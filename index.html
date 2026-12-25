@@ -15,6 +15,7 @@
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#35295c">
+<meta name="ayarlar" content="ayarlar.txt">
 <link rel="icon" type="image/png" href="./ikon.png">
 <link rel="apple-touch-icon" href="./ikon-ios.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -61,6 +62,7 @@ canvas#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;displa
 #btns{display:flex;gap:10px;flex:none}#btns button{pointer-events:auto;width:46px;height:44px;padding:4px 0 0;display:grid;place-items:center;font-size:18px;font-weight:900}#btns svg{width:24px;height:24px;margin-top:-4px;fill:var(--ink)}#btns .ln{fill:none;stroke:var(--ink);stroke-width:2.600;stroke-linecap:round}
 #toast{position:fixed;left:0;right:0;bottom:22px;margin:auto;width:fit-content;max-width:min(600px,calc(100% - 40px));padding:13px 22px 9px;color:#fffaf0;text-align:center;z-index:3;pointer-events:none;text-wrap:balance;animation:rise .35s}
 body.lab #toast{bottom:134px}
+#warn{position:fixed;left:18px;top:18px;z-index:5;max-width:min(430px,calc(100% - 36px));padding:14px 20px 12px;color:#fffaf0;font-size:15px}#warn p{white-space:pre-line;margin:6px 0 8px;overflow-wrap:anywhere}
 @media(max-height:480px){#toast,body.lab #toast{top:56px;bottom:auto;height:fit-content;margin:0 auto;padding:8px 16px 4px;font-size:14px;max-width:min(420px,calc(100% - 40px))}}
 @media(orientation:portrait) and (max-width:560px){#hud:not([hidden])::after{content:"Telefonu yan çevirirsen saha büyür";position:fixed;left:0;right:0;top:72px;text-align:center;color:#fffaf0;font-size:15px;pointer-events:none}}
 #banner{position:fixed;left:0;right:0;top:34%;display:flex;justify-content:center;z-index:3;pointer-events:none;padding:0 20px}#banner div{padding:20px 40px 13px;font-size:clamp(28px,5vw,50px);font-weight:900;line-height:1.050;color:#fffaf0;text-align:center;--b:var(--red);--e:var(--ink);animation:slam .45s cubic-bezier(.2,1.500,.4,1)}
@@ -77,6 +79,7 @@ body.lab #toast{bottom:134px}
 <div id="toast" class="cut" role="status" hidden><p></p></div>
 <div id="banner" hidden><div class="cut"></div></div>
 <div id="tip" class="cut" hidden></div>
+<div id="warn" class="cut" role="status" hidden><h3>ayarlar.txt</h3><p></p><button id="bWarn">Tamam</button></div>
 
 <style>
 #lab{position:fixed;left:0;right:0;bottom:0;height:112px;z-index:2;padding:12px 0 0;--b:var(--plum);--e:var(--ink)}#lab::before,#lab::after{border-radius:0;inset:0 -12px -12px}#lab::after{top:-5px}
@@ -135,56 +138,41 @@ body.lab #toast{bottom:134px}
 "use strict";
 const TAU=Math.PI*2,W=1600,H=900,hyp=Math.hypot,clamp=(v,a,b)=>v<a?a:v>b?b:v,calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 /* ============ 1. DENGE SAYILARI ============
-   Dokümandaki dereceler burada sayıya çevrilir. Dengelemek için önce bu tablolara bak.
-   Süreler oyun saniyesidir; oyun gerçek zamanın RULE.base katı hızla akar. */
-const BS={
-  atk:{yok:0,cd:5,d:10,o:20,op:22,y:36,cy:55},
-  hp:{cd:35,d:60,o:100,y:170,cy:260},
-  rng:{yok:0,d:115,o:175,y:235,cy:300,ccy:460,s:9999},
-  spd:{yok:0,ccc:.12,cc:.2,cd:.45,d:.7,o:1,y:1.6,cy:2.2},
-  kb:{yok:0,d:70,o:140,y:200,cy:320},
-  arm:{yok:0,o:3,cy:7},
-  reach:{cd:2600,d:2350,o:2050,y:1750,cy:1500}
-};
-const GS={
-  atk:{yok:0,cd:3,d:5,o:8,y:20,cy:48},
-  hp:{cd:28,d:50,o:100,y:170},
-  rng:{yok:0,o:160},
-  spd:{yok:0,d:.6,o:1},
-  walk:{d:25,o:38,y:55,cy:82}
-};
+   Buradaki sayılar yedek değerlerdir. Dengelemek için ayarlar.txt dosyasını değiştirin, o bunların üstüne yazar.
+   Süreler ve hızlar oyun saniyesidir; oyun gerçek zamanın RULE.base katı hızla akar. */
 const RULE={base:2,lives:5,vision:200,friction:82,sand:1.8,skim:300,stun:.75,impact:.08,ramp:.85,bounce:.74,tramp:520,trampMax:10,elast:1.18,elastMax:640,elastHits:9,
-  slow:.6,dance:1.5,danceR:240,water:.5,levelEvery:18,passive:1.1,cardTime:.03,aimTime:.1,pull:200,mineHp:320,mineDrops:10,vlogEvery:5,vlogXp:5,burstR:62};
+  slow:.6,dance:1.5,danceR:240,water:.5,levelEvery:18,passive:1.1,cardTime:.03,aimTime:.1,pull:200,mineHp:320,mineDrops:10,vlogEvery:5,vlogXp:5,burstR:62,
+  bombR:72,boomR:100,healPct:.2,healEvery:5,healR:160,necMin:6,necMax:10,necEvery:20,sandEvery:8,kick:430};
 
 const BALL={
-  cifte:{n:"Çifte Çekmeli",d:"Durunca dibindeki cücelere vurur. Tutup çekerek bir kez daha atabilirsin.",atk:"o",hp:"o",rng:"o",spd:"o",kb:"d",c:"#f0a08c"},
-  bomba:{n:"Bombacı Top",d:"Yavaş bombalar atar. Bomba alan hasarı verir ve iter, ama ıskalayabilir.",atk:"o",hp:"d",rng:"y",spd:"cd",kb:"o",c:"#a9b3d9"},
-  influ:{n:"Influencer Top",d:"Vlog çeker, düzenli olarak yere XP boncuğu düşürür. Saldıramaz.",atk:"yok",hp:"d",rng:"yok",spd:"yok",kb:"yok",c:"#f2b3cc"},
-  boks:{n:"Boksör Top",d:"Yakınına gelen cüceyi sert yumruklar ve uzağa savurur.",atk:"y",hp:"o",rng:"d",spd:"o",kb:"cy",arm:"o",c:"#efbf6f"},
-  tugla:{n:"Tuğla Top",d:"Saldıramaz ama zırhı çok yüksektir, cüceleri oyalar.",atk:"yok",hp:"y",rng:"yok",spd:"yok",kb:"yok",arm:"cy",c:"#dba07e"},
-  dond:{n:"Dondurma Top",d:"Çevresindeki cüceleri %40 yavaşlatır. Saldıramaz.",atk:"yok",hp:"y",rng:"y",spd:"yok",kb:"yok",c:"#9fd3e6"},
-  sniper:{n:"Sniper Top",d:"Menzili sonsuz, atışı çok yavaştır. Duvar arkasını göremez. Uzaktaki cüceyi daha çok iter.",atk:"y",hp:"cd",rng:"s",spd:"cc",kb:"y",c:"#b9cc86"},
-  kanat:{n:"Kanatlı Top",d:"Menzili çok geniştir. Havada durur, ona yalnızca menzilli cüceler vurabilir.",atk:"d",hp:"d",rng:"ccy",spd:"y",kb:"yok",c:"#b8c8f0"},
-  hayal:{n:"Hayalet Top",d:"Duvarların içinden geçer. Duvarın içinde durursa ölür.",atk:"op",hp:"o",rng:"o",spd:"o",kb:"yok",c:"#c3b2ee"},
-  elast:{n:"Elastik Top",d:"Duvardan her sekişte hızlanır. Çok seyrek zıplar, inince cüceleri iter. Ona vuran savrulur.",atk:"d",hp:"cy",rng:"d",spd:"ccc",kb:"cy",c:"#9adfae"},
-  giga:{n:"Giga Chad",d:"Kocaman aurasına giren her cüceye düzenli olarak hasar verir.",atk:"d",hp:"o",rng:"cy",spd:"cy",kb:"yok",c:"#f0d48a"}
+  cifte:{n:"Çifte Çekmeli",d:"Durunca dibindeki cücelere vurur. Tutup çekerek bir kez daha atabilirsin.",atk:20,hp:100,reach:2050,rng:175,spd:1,kb:70,c:"#f0a08c"},
+  bomba:{n:"Bombacı Top",d:"Yavaş bombalar atar. Bomba alan hasarı verir ve iter, ama ıskalayabilir.",atk:20,hp:60,reach:2350,rng:235,spd:0.45,kb:140,c:"#a9b3d9"},
+  influ:{n:"Influencer Top",d:"Vlog çeker, düzenli olarak yere XP boncuğu düşürür. Saldıramaz.",atk:0,hp:60,reach:2350,rng:0,spd:0,kb:0,c:"#f2b3cc"},
+  boks:{n:"Boksör Top",d:"Yakınına gelen cüceyi sert yumruklar ve uzağa savurur.",atk:36,hp:100,reach:2050,rng:115,spd:1,kb:320,arm:3,c:"#efbf6f"},
+  tugla:{n:"Tuğla Top",d:"Saldıramaz ama zırhı çok yüksektir, cüceleri oyalar.",atk:0,hp:170,reach:1750,rng:0,spd:0,kb:0,arm:7,c:"#dba07e"},
+  dond:{n:"Dondurma Top",d:"Çevresindeki cüceleri %40 yavaşlatır. Saldıramaz.",atk:0,hp:170,reach:1750,rng:235,spd:0,kb:0,c:"#9fd3e6"},
+  sniper:{n:"Sniper Top",d:"Menzili sonsuz, atışı çok yavaştır. Duvar arkasını göremez. Uzaktaki cüceyi daha çok iter.",atk:36,hp:35,reach:2600,rng:9999,spd:0.2,kb:200,c:"#b9cc86"},
+  kanat:{n:"Kanatlı Top",d:"Menzili çok geniştir. Havada durur, ona yalnızca menzilli cüceler vurabilir.",atk:10,hp:60,reach:2350,rng:460,spd:1.6,kb:0,c:"#b8c8f0"},
+  hayal:{n:"Hayalet Top",d:"Duvarların içinden geçer. Duvarın içinde durursa ölür.",atk:22,hp:100,reach:2050,rng:175,spd:1,kb:0,c:"#c3b2ee"},
+  elast:{n:"Elastik Top",d:"Duvardan her sekişte hızlanır. Çok seyrek zıplar, inince cüceleri iter. Ona vuran savrulur.",atk:10,hp:260,reach:1500,rng:115,spd:0.12,kb:320,c:"#9adfae"},
+  giga:{n:"Giga Chad",d:"Kocaman aurasına giren her cüceye düzenli olarak hasar verir.",atk:10,hp:100,reach:2050,rng:300,spd:1,kb:0,c:"#f0d48a"}
 };
 const START=["cifte","bomba","influ"],UNLOCK=["boks","tugla","dond","sniper","kanat","hayal","elast","giga"];
 
 const GNOME={
-  normal:{n:"Normal Cüce",d:"Gördüğü topa yürür ve vurur.",atk:"o",hp:"o",spd:"o",walk:"o",cost:10},
-  menzil:{n:"Menzilli Cüce",d:"Sapanıyla uzaktan taş atar.",atk:"o",hp:"d",rng:"o",spd:"o",walk:"o",cost:14},
-  hizli:{n:"Hızlı Cüce",d:"Zayıftır ama sürü hâlinde koşar.",atk:"d",hp:"cd",spd:"d",walk:"cy",cost:6},
-  tank:{n:"Tank Cüce",d:"Yavaş yürür, çok dayanır.",atk:"d",hp:"y",spd:"d",walk:"d",cost:18,r:22},
-  patla:{n:"Patlayan Cüce",d:"Topa ulaşınca ya da vurulup ölünce patlar. Patlama yalnızca toplara hasar verir.",atk:"cy",hp:"d",spd:"yok",walk:"o",cost:14},
-  dansci:{n:"Dansçı Cüce",d:"Top görünce durup dans eder. Geniş alanındaki cüceler hızlanır.",atk:"yok",hp:"y",spd:"yok",walk:"y",cost:16},
-  ucan:{n:"Uçan Cüce",d:"Kâğıt uçağıyla duvarların üstünden gelir, topa denk gelince durup saldırır.",atk:"o",hp:"o",rng:"o",spd:"o",walk:"o",fly:1,cost:17},
-  healer:{n:"Healer Cüce",d:"Aralıklarla çevresindeki cücelerin canını %20 doldurur.",atk:"d",hp:"y",rng:"o",spd:"d",walk:"o",cost:20},
-  futbol:{n:"Futbolcu Cüce",d:"Topu görünce bir an durur, sonra koşup vurur ve uzağa fırlatır.",atk:"y",hp:"o",spd:"yok",walk:"o",cost:20},
-  kum:{n:"Kum Büyücüsü",d:"Durup büyü yapar ve yakınına kalıcı kum alanı bırakır.",atk:"d",hp:"o",rng:"o",spd:"d",walk:"d",cost:16},
-  necro:{n:"Necromancer Cüce",d:"Aralıklarla durup 6-10 iskelet cüce çağırır.",atk:"cd",hp:"o",rng:"o",spd:"d",walk:"d",cost:60},
-  bayrak:{n:"Bayrakçı Cüce",d:"Büyük dalganın en önünde gelir.",atk:"o",hp:"o",spd:"o",walk:"o",cost:10},
-  iskelet:{n:"İskelet Cüce",d:"Necromancer çağırır. XP vermez.",atk:"d",hp:"d",spd:"o",walk:"o",cost:0,r:14}
+  normal:{n:"Normal Cüce",d:"Gördüğü topa yürür ve vurur.",atk:8,hp:100,spd:1,walk:38,cost:10},
+  menzil:{n:"Menzilli Cüce",d:"Sapanıyla uzaktan taş atar.",atk:8,hp:50,rng:160,spd:1,walk:38,cost:14},
+  hizli:{n:"Hızlı Cüce",d:"Zayıftır ama sürü hâlinde koşar.",atk:5,hp:28,spd:0.6,walk:82,cost:6},
+  tank:{n:"Tank Cüce",d:"Yavaş yürür, çok dayanır.",atk:5,hp:170,spd:0.6,walk:25,cost:18,r:22},
+  patla:{n:"Patlayan Cüce",d:"Topa ulaşınca ya da vurulup ölünce patlar. Patlama yalnızca toplara hasar verir.",atk:48,hp:50,spd:0,walk:38,cost:14},
+  dansci:{n:"Dansçı Cüce",d:"Top görünce durup dans eder. Geniş alanındaki cüceler hızlanır.",atk:0,hp:170,spd:0,walk:55,cost:16},
+  ucan:{n:"Uçan Cüce",d:"Kâğıt uçağıyla duvarların üstünden gelir, topa denk gelince durup saldırır.",atk:8,hp:100,rng:160,spd:1,walk:38,fly:1,cost:17},
+  healer:{n:"Healer Cüce",d:"Aralıklarla çevresindeki cücelerin canını %20 doldurur.",atk:5,hp:170,rng:160,spd:0.6,walk:38,cost:20},
+  futbol:{n:"Futbolcu Cüce",d:"Topu görünce bir an durur, sonra koşup vurur ve uzağa fırlatır.",atk:20,hp:100,spd:0,walk:38,cost:20},
+  kum:{n:"Kum Büyücüsü",d:"Durup büyü yapar ve yakınına kalıcı kum alanı bırakır.",atk:5,hp:100,rng:160,spd:0.6,walk:25,cost:16},
+  necro:{n:"Necromancer Cüce",d:"Aralıklarla durup 6-10 iskelet cüce çağırır.",atk:3,hp:100,rng:160,spd:0.6,walk:25,cost:60},
+  bayrak:{n:"Bayrakçı Cüce",d:"Büyük dalganın en önünde gelir.",atk:8,hp:100,spd:1,walk:38,cost:10},
+  iskelet:{n:"İskelet Cüce",d:"Necromancer çağırır. XP vermez.",atk:5,hp:50,spd:1,walk:38,cost:0,r:14}
 };
 const FIELD=[
   ["maden","Altın Madeni","Yakınında cüce kalmayan top madene saldırır, cüce gelince hemen ona döner. Tamamını yıkmak bir seviyelik XP verir."],
@@ -220,6 +208,28 @@ const LEVELS=[
     walls:[[300,96,300,470,0],[300,620,300,836,0],[300,470,430,470,2],[560,836,560,290,2],[560,290,690,290,1],[820,96,820,560,0],[820,560,950,560,0],[1080,836,1080,360,2],[1080,360,1200,360,0],[1330,96,1330,420,1]],water:[[690,650,84,52]],sand:[[960,220,96,54]],mines:[[430,700]]}
 ];
 const LAB={n:"Test alanı",waves:0,flags:[],pool:[],fresh:[],edge:"tramp,cit,su,cit",walls:[[420,96,420,470,0],[720,836,720,420,2],[1020,96,1020,430,1],[1130,600,1290,560,0]],water:[[260,640,110,66]],sand:[[880,680,110,60]],mines:[[570,640]]};
+
+
+/* ---- ayarlar.txt: her satır [nesne, alan, birim, en az, en çok] ile oyundaki bir sayıya bağlanır ---- */
+const SN=2,BIRIM={n:[v=>v,v=>v],sn:[v=>v*SN,v=>v/SN],ara:[v=>1/(v*SN),v=>1/(v*SN)],az:[v=>1-v/100,v=>(1-v)*100],cok:[v=>1+v/100,v=>(v-1)*100],yz:[v=>v/100,v=>v*100],carp:[v=>v*.0008,v=>v/.0008]};
+const AYAR={"Genel":{"Can hakkı":[RULE,"lives","n",1,20],"Oyun hızı":[RULE,"base","n",.25,6],"Seviye aralığı":[RULE,"levelEvery","sn",1,120],"Çarpma hasarı yüzdesi":[RULE,"impact","carp",0,1000],"Çarpınca sersemleme":[RULE,"stun","sn",0,10],"Altın madeni canı":[RULE,"mineHp","n",1,9999],"Cüce görüş mesafesi":[RULE,"vision","n",0,2000],"Kum yavaşlatması":[RULE,"sand","n",1,10],"Trambolin gücü":[RULE,"tramp","n",0,1500],"Nişan alırken zaman yüzdesi":[RULE,"aimTime","yz",1,100],"Kart seçerken zaman yüzdesi":[RULE,"cardTime","yz",0,100]}};
+const EK={cifte:{"Durma alanı":[RULE,"burstR","n",0,600]},bomba:{"Patlama alanı":[RULE,"bombR","n",10,600]},influ:{"Boncuk XP":[RULE,"vlogXp","n",0,500],"Boncuk aralığı":[RULE,"vlogEvery","sn",.1,120]},dond:{"Yavaşlatma yüzdesi":[RULE,"slow","az",0,95]},elast:{"Sekişte hızlanma yüzdesi":[RULE,"elast","cok",0,100]},
+  patla:{"Patlama alanı":[RULE,"boomR","n",10,600]},dansci:{"Hızlandırma yüzdesi":[RULE,"dance","cok",0,400],"Dans alanı":[RULE,"danceR","n",0,2000]},healer:{"İyileştirme yüzdesi":[RULE,"healPct","yz",0,100],"İyileştirme aralığı":[RULE,"healEvery","sn",.1,120],"İyileştirme alanı":[RULE,"healR","n",0,2000]},futbol:{"Fırlatma gücü":[RULE,"kick","n",0,1500]},kum:{"Büyü aralığı":[RULE,"sandEvery","sn",.5,120]},necro:{"En az iskelet":[RULE,"necMin","n",0,40],"En çok iskelet":[RULE,"necMax","n",0,40],"Çağırma aralığı":[RULE,"necEvery","sn",.5,300]}};
+for(const[k,T]of Object.entries(BALL))AYAR[T.n]={"Can":[T,"hp","n",1,5000],...(T.atk?{"Saldırı":[T,"atk","n",0,5000]}:{}),...(T.rng?{"Menzil":[T,"rng","n",0,9999]}:{}),...(T.spd?{"Saldırı aralığı":[T,"spd","ara",.05,60],"İtme":[T,"kb","n",0,2000]}:{}),"Zırh":[T,"arm","n",0,5000],"En uzak atış":[T,"reach","n",50,6000],...EK[k]};
+for(const[k,T]of Object.entries(GNOME))AYAR[T.n]={"Can":[T,"hp","n",1,20000],...(T.atk?{"Saldırı":[T,"atk","n",0,5000]}:{}),...(T.rng?{"Menzil":[T,"rng","n",0,2000]}:{}),...(T.spd?{"Saldırı aralığı":[T,"spd","ara",.05,60]}:{}),"Yürüme hızı":[T,"walk","n",1,600],...(T.cost?{"XP":[T,"cost","n",1,500]}:{}),...EK[k]};
+/* büyük küçük harf ve Türkçe harf farkı sorun olmasın */
+const sade=s=>s.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/\s+/g," ").trim();
+const UYARI=[];
+function ayarla(txt){const bul=(o,ad)=>Object.keys(o).find(k=>sade(k)===sade(ad));let B=null,atla=false;
+  txt.replace(/^\ufeff/,"").split(/\r\n|\r|\n/).forEach((ham,i)=>{const l=ham.split("#")[0].trim(),de=m=>UYARI.push(`${i+1}. satır: ${m}`);if(!l)return;
+    if(l[0]==="["){const ad=l.replace(/^\[|\]$/g,"").trim(),k=bul(AYAR,ad);B=k?AYAR[k]:null;atla=!k;if(!k)de(`"${ad}" adında bir başlık yok, altındaki satırlar atlandı`);return}
+    if(atla)return;const p=l.indexOf("=");if(p<0||!B)return de(`"${l.slice(0,40)}" anlaşılmadı`);
+    const ad=l.slice(0,p).trim(),h=l.slice(p+1).trim(),k=bul(B,ad);if(!k)return de(`burada "${ad}" diye bir ayar yok`);
+    const m=h.match(/^%?\s*(-?\d+(?:[.,]\d+)?)\s*(?:%|sn|xp)?$/i),v=sade(h)==="sonsuz"?9999:m?+m[1].replace(",","."):NaN,[o,f,u,a,z]=B[k];
+    if(isNaN(v))return de(`${k} için "${h.slice(0,24)}" bir sayı değil`);if(v<a||v>z)return de(`${k} ${a} ile ${z} arasında olmalı`);o[f]=BIRIM[u][0](v)})
+  /* sayı geçen açıklamalar */
+  const yz=v=>Math.round(v*100);BALL.dond.d=`Çevresindeki cüceleri %${yz(1-RULE.slow)} yavaşlatır. Saldıramaz.`;GNOME.healer.d=`Aralıklarla çevresindeki cücelerin canını %${yz(RULE.healPct)} doldurur.`;RULE.necMax=Math.max(RULE.necMin,RULE.necMax);GNOME.necro.d=`Aralıklarla durup ${RULE.necMin}-${RULE.necMax} iskelet cüce çağırır.`}
+ayarla("# GOLF VS GNOMES AYARLARI\n#\n# Nasıl değiştirilir:\n#   1. \"=\" işaretinin sağındaki sayıyı değiştirin.\n#   2. Kaydedin (GitHub'da yeşil \"Commit changes\" düğmesi).\n#   3. Bir iki dakika bekleyip oyunu yenileyin.\n#\n# Soldaki adları ve [köşeli parantezli] başlıkları değiştirmeyin.\n# Yanlış yazılan satır oyunu bozmaz: atlanır ve ana menüde hangi satır olduğu yazar.\n# \"#\" işaretinden sonrası nottur, oyun onu okumaz.\n#\n# Süreler saniyedir (oyun 1x hızdayken).\n# Saldırı aralığı: kaç saniyede bir vurduğu. Küçülürse daha sık vurur.\n# Topun canı ağırlığını ve boyunu da belirler: canı artan top büyür ve ağırlaşır.\n# Menzil ve alanlar oyun birimidir, saha 1600'e 900 birimdir.\n\n[Genel]\nCan hakkı                   = 5        # kaç cüce geçerse bölüm kaybedilir\nOyun hızı                   = 2        # büyürse her şey birlikte hızlanır\nSeviye aralığı              = 9        # iki seviye atlama arasında hedeflenen süre\nÇarpma hasarı yüzdesi       = 100      # giden topun cüceye çarpınca verdiği hasar\nÇarpınca sersemleme         = 0,375    # çarpılan cüce bu kadar süre donup kalır\nAltın madeni canı           = 320\nCüce görüş mesafesi         = 200\nKum yavaşlatması            = 1,8      # 1 = kumun etkisi yok\nTrambolin gücü              = 520\nNişan alırken zaman yüzdesi = 10       # 100 = yavaşlama yok\nKart seçerken zaman yüzdesi = 3        # 100 = yavaşlama yok, 0 = tamamen durur\n\n# ============================================================\n# TOPLAR\n# ============================================================\n\n[Çifte Çekmeli]\nCan             = 100\nSaldırı         = 20\nMenzil          = 175\nSaldırı aralığı = 0,5\nİtme            = 70\nZırh            = 0\nEn uzak atış    = 2050\nDurma alanı     = 62       # durunca hasar verdiği dairenin yarıçapı\n\n[Bombacı Top]\nCan             = 60\nSaldırı         = 20\nMenzil          = 235\nSaldırı aralığı = 1,111\nİtme            = 140\nZırh            = 0\nEn uzak atış    = 2350\nPatlama alanı   = 72\n\n[Influencer Top]\nCan            = 60\nZırh           = 0\nEn uzak atış   = 2350\nBoncuk XP      = 5\nBoncuk aralığı = 2,5\n\n[Boksör Top]\nCan             = 100\nSaldırı         = 36\nMenzil          = 115\nSaldırı aralığı = 0,5\nİtme            = 320\nZırh            = 3        # yediği her vuruştan düşülür\nEn uzak atış    = 2050\n\n[Tuğla Top]\nCan          = 170\nZırh         = 7\nEn uzak atış = 1750\n\n[Dondurma Top]\nCan                = 170\nMenzil             = 235      # yavaşlatma alanı\nZırh               = 0\nEn uzak atış       = 1750\nYavaşlatma yüzdesi = 40\n\n[Sniper Top]\nCan             = 35\nSaldırı         = 36\nMenzil          = sonsuz\nSaldırı aralığı = 2,5\nİtme            = 200\nZırh            = 0\nEn uzak atış    = 2600\n\n[Kanatlı Top]\nCan             = 60\nSaldırı         = 5\nMenzil          = 460\nSaldırı aralığı = 0,3125\nİtme            = 0\nZırh            = 0\nEn uzak atış    = 2350\n\n[Hayalet Top]\nCan             = 100\nSaldırı         = 22\nMenzil          = 175\nSaldırı aralığı = 0,5\nİtme            = 0\nZırh            = 0\nEn uzak atış    = 2050\n\n[Elastik Top]\nCan                      = 260\nSaldırı                  = 10\nMenzil                   = 115\nSaldırı aralığı          = 4,167\nİtme                     = 320\nZırh                     = 0\nEn uzak atış             = 1500\nSekişte hızlanma yüzdesi = 18\n\n[Giga Chad]\nCan             = 100\nSaldırı         = 10\nMenzil          = 300\nSaldırı aralığı = 0,5\nİtme            = 0\nZırh            = 0\nEn uzak atış    = 2050\n\n# ============================================================\n# CÜCELER\n# ============================================================\n\n[Normal Cüce]\nCan             = 100\nSaldırı         = 8\nSaldırı aralığı = 0,5\nYürüme hızı     = 38\nXP              = 10       # öldürünce verdiği XP, dalgada kapladığı yer de budur\n\n[Menzilli Cüce]\nCan             = 50\nSaldırı         = 8\nMenzil          = 160\nSaldırı aralığı = 0,5\nYürüme hızı     = 38\nXP              = 14\n\n[Hızlı Cüce]\nCan             = 28\nSaldırı         = 5\nSaldırı aralığı = 0,8333\nYürüme hızı     = 82\nXP              = 6\n\n[Tank Cüce]\nCan             = 170\nSaldırı         = 5\nSaldırı aralığı = 0,8333\nYürüme hızı     = 25\nXP              = 18\n\n[Patlayan Cüce]\nCan           = 50\nSaldırı       = 48\nYürüme hızı   = 38\nXP            = 14\nPatlama alanı = 100\n\n[Dansçı Cüce]\nCan                 = 170\nYürüme hızı         = 55\nXP                  = 16\nHızlandırma yüzdesi = 50\nDans alanı          = 240\n\n[Uçan Cüce]\nCan             = 100\nSaldırı         = 8\nMenzil          = 160\nSaldırı aralığı = 0,5\nYürüme hızı     = 38\nXP              = 17\n\n[Healer Cüce]\nCan                 = 170\nSaldırı             = 5\nMenzil              = 160\nSaldırı aralığı     = 0,8333\nYürüme hızı         = 38\nXP                  = 20\nİyileştirme yüzdesi = 20\nİyileştirme aralığı = 2,5\nİyileştirme alanı   = 160\n\n[Futbolcu Cüce]\nCan           = 100\nSaldırı       = 20\nYürüme hızı   = 38\nXP            = 20\nFırlatma gücü = 430\n\n[Kum Büyücüsü]\nCan             = 100\nSaldırı         = 5\nMenzil          = 160\nSaldırı aralığı = 0,8333\nYürüme hızı     = 25\nXP              = 16\nBüyü aralığı    = 4\n\n[Necromancer Cüce]\nCan             = 100\nSaldırı         = 3\nMenzil          = 160\nSaldırı aralığı = 0,8333\nYürüme hızı     = 25\nXP              = 60\nEn az iskelet   = 6\nEn çok iskelet  = 10\nÇağırma aralığı = 10\n\n[Bayrakçı Cüce]\nCan             = 100\nSaldırı         = 8\nSaldırı aralığı = 0,5\nYürüme hızı     = 38\nXP              = 10\n\n[İskelet Cüce]\nCan             = 50\nSaldırı         = 5\nSaldırı aralığı = 0,5\nYürüme hızı     = 38\n");
 /* ============ 2. ÇİZİM ARAÇLARI: fırça mürekkebi, guaş dokusu, kesilmiş kâğıt kenarı ============ */
 const INKC="#1b1228",PAPER="#fdf3dc",PLUM="#32224f";
 const rng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
@@ -390,7 +400,7 @@ const clubSprite=()=>bake("club",40,130,20,14,x=>{L4(x,INKC,14,0,0,2,34);L4(x,"#
 let S=null,mode="menu",speed=1,TEE={x:TEEP[0],y:TEEP[1]};
 const mouse={x:700,y:450,on:false},rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const ballR=k=>13+10*Math.sqrt(BS.hp[BALL[k].hp]/100),massOf=hp=>(hp/100)**.8,reachOf=k=>BS.reach[BALL[k].hp];
+const ballR=k=>Math.min(46,13+10*Math.sqrt(BALL[k].hp/100)),massOf=hp=>(hp/100)**.8,reachOf=k=>BALL[k].reach;
 function ptSeg(px,py,w){const dx=w.x2-w.x1,dy=w.y2-w.y1,t=clamp(((px-w.x1)*dx+(py-w.y1)*dy)/(dx*dx+dy*dy||1),0,1),x=w.x1+dx*t,y=w.y1+dy*t;return{x,y,d:hyp(px-x,py-y)}}
 function cross(a,b,c,d,w){const s=(x1,y1,x2,y2,x3,y3)=>(x2-x1)*(y3-y1)-(y2-y1)*(x3-x1);return s(a,b,c,d,w.x1,w.y1)*s(a,b,c,d,w.x2,w.y2)<0&&s(w.x1,w.y1,w.x2,w.y2,a,b)*s(w.x1,w.y1,w.x2,w.y2,c,d)<0}
 function segDist(a,b,c,d,w){if(cross(a,b,c,d,w))return 0;const s={x1:a,y1:b,x2:c,y2:d};return Math.min(ptSeg(a,b,w).d,ptSeg(c,d,w).d,ptSeg(w.x1,w.y1,s).d,ptSeg(w.x2,w.y2,s).d)}
@@ -435,7 +445,7 @@ function mote(any){const k=pick(["pol","pol","pol","yap","kag"]);return{k,x:any?
 function drift(dt){S.amb.forEach((m,i)=>{m.p+=dt;m.r+=m.w*dt;m.x+=(m.vx+Math.sin(m.p*.8)*16)*m.z*dt;m.y+=(m.vy+Math.cos(m.p*1.3)*14)*m.z*dt;if(m.x>W+80||m.y>H+60)S.amb[i]=mote(false)})}
 
 /* --- toplar --- */
-function addBall(k,x,y){const T=BALL[k],hp=BS.hp[T.hp],b={k,x,y,vx:0,vy:0,moving:false,r:ballR(k),hp,max:hp,m:massOf(hp),atk:BS.atk[T.atk],rng:BS.rng[T.rng],spd:BS.spd[T.spd],kb:BS.kb[T.kb],arm:BS.arm[T.arm||"yok"],cd:.4,mcd:0,rot:0,flash:0,act:0,face:1,extra:k==="cifte"?1:0,tb:0,run:0,ramp:1,seen:new Map(),t:rnd(0,9),jump:0,sq:0};S.balls.push(b);return b}
+function addBall(k,x,y){const T=BALL[k],hp=T.hp,b={k,x,y,vx:0,vy:0,moving:false,r:ballR(k),hp,max:hp,m:massOf(hp),atk:T.atk,rng:T.rng,spd:T.spd,kb:T.kb,arm:T.arm||0,cd:.4,mcd:0,rot:0,flash:0,act:0,face:1,extra:k==="cifte"?1:0,tb:0,run:0,ramp:1,seen:new Map(),t:rnd(0,9),jump:0,sq:0};S.balls.push(b);return b}
 function launch(b,ang,p){const v=Math.sqrt(2*RULE.friction*reachOf(b.k)*clamp(p,.02,1));b.vx=Math.cos(ang)*v;b.vy=Math.sin(ang)*v;b.ramp=0;b.tb=0}
 function shoot(b,ang,p){roll(b);launch(b,ang,p);sfx("swing",0);puff(b.x,b.y+b.r*.6,7);S.shake=Math.max(S.shake,.08+p*.1)}
 function roll(b){b.moving=true;b.tb=0;b.run=0;b.jump=0;b.ramp=1;b.seen.clear();if(b.k==="dond")S.dirty=true}
@@ -443,7 +453,7 @@ function killBall(b,how){if(b.dead)return;b.dead=true;if(b.k==="dond")S.dirty=tr
   if(how==="su"){for(const r of[56,34,18])ring(b.x,b.y,r,"#fffaf0",.4+r*.006);scraps(b.x,b.y,16,["#fffaf0","#9fd8e6","#5fb0c4"],190);sfx("splash");text(b.x,b.y-26,"Cup!","#c9f2ff",24)}
   else{S.dead.push({b,x:b.x,y:b.y,t:0,vx:rnd(-40,40),w:rnd(-5,5)});scraps(b.x,b.y,16,[PAPER,BCOL[b.k],INKC],190);sfx("die");if(how==="duvar")text(b.x,b.y-26,"Boğuldu!","#dccfff",22)}}
 function hitBall(b,d,g){if(b.dead)return;const r=Math.max(1,d-b.arm);b.hp-=r;b.flash=.1;b.sq=.2;sfx("hit");text(b.x+rnd(-8,8),b.y-b.r-8,"-"+Math.round(r),"#ffb7a4",17);
-  if(b.k==="elast"&&g&&!g.dead){push(g,g.x-b.x,g.y-b.y,BS.kb.cy);ring(b.x,b.y,b.r+18,"#eaf07a",.25)}
+  if(b.k==="elast"&&g&&!g.dead){push(g,g.x-b.x,g.y-b.y,b.kb);ring(b.x,b.y,b.r+18,"#eaf07a",.25)}
   if(b.hp<=0)killBall(b)}
 function stopBall(b){b.vx=b.vy=0;b.moving=false;b.rot=0;b.cd=Math.max(b.cd,.35);b.sq=.25;puff(b.x,b.y+b.r*.6,3);if(b.k==="dond")S.dirty=true;
   if(b.k==="hayal"&&S.walls.some(w=>ptSeg(b.x,b.y,w).d<w.t+4))return killBall(b,"duvar");
@@ -479,7 +489,7 @@ function updBall(b,dt){b.t+=dt;b.act-=dt;b.sq-=dt;
   b.cd-=dt;b.mcd-=dt;const k=b.k;
   if(k==="influ"){if(!b.vlog)b.vlog=RULE.vlogEvery;b.vlog-=dt;if(b.vlog<=0){b.vlog=RULE.vlogEvery;b.act=.4;const a=rnd(0,TAU);S.drops.push({x:b.x,y:b.y,vx:Math.cos(a)*190,vy:Math.sin(a)*150,v:RULE.vlogXp,t:0});ring(b.x+20,b.y-20,24,"#8be0ee",.3);sfx("vlog")}return}
   if(k==="tugla"||k==="dond")return;
-  if(k==="giga"){if(b.cd<=0){b.cd=1;b.act=.35;area(b,b.rng,b.atk,0)}return}
+  if(k==="giga"){if(b.cd<=0){b.cd=1/b.spd;b.act=.35;area(b,b.rng,b.atk,b.kb)}return}
   if(k==="elast"){if(b.jump>0){b.jump-=dt;if(b.jump<=0){area(b,b.rng,b.atk,b.kb);ring(b.x,b.y,b.rng,"#eaf07a",.4);puff(b.x,b.y+10,8);b.sq=.3;sfx("boing");S.shake=.15}return}if(b.cd<=0&&nearest(b,b.rng)){b.jump=.6;b.cd=1/b.spd}return}
   if(b.cd>0)return;let t=nearest(b,b.rng);if(t)b.cd=1/b.spd;else{if(b.mcd>0)return;t=nearMine(b,b.rng);if(!t){b.mcd=.1;return}b.mcd=1/b.spd}
   b.act=.2;const dx=t.x-b.x,dy=t.y-b.y,d=hyp(dx,dy)||1;b.face=dx<0?-1:1;b.ang=Math.atan2(dy-14,dx);
@@ -489,10 +499,10 @@ function updBall(b,dt){b.t+=dt;b.act-=dt;b.sq-=dt;
   else{S.shots.push({k,x:b.x,y:b.y-6,to:t,v:k==="kanat"?620:470,d:b.atk,kb:b.kb});sfx("shoot")}}
 
 /* --- cüceler --- */
-function addGnome(k,x,y,free){const T=GNOME[k],hp=GS.hp[T.hp],g={k,x,y,vx:0,vy:0,hp,max:hp,m:massOf(hp),r:T.r||17,atk:GS.atk[T.atk],rng:GS.rng[T.rng||"yok"],spd:GS.spd[T.spd],walk:GS.walk[T.walk]*rnd(.93,1.07),fly:T.fly,cd:.3,stun:0,flash:0,t:rnd(0,9),look:0,lunge:0,face:1,fx:1,off:rnd(-34,34),born:free?0:.45,sp:k==="necro"?6:k==="kum"?6:k==="healer"?5:0,cast:0};S.gnomes.push(g);if(!free)puff(x,y,6);return g}
+function addGnome(k,x,y,free){const T=GNOME[k],hp=T.hp,g={k,x,y,vx:0,vy:0,hp,max:hp,m:massOf(hp),r:T.r||17,atk:T.atk,rng:T.rng||0,spd:T.spd,walk:T.walk*rnd(.93,1.07),fly:T.fly,cd:.3,stun:0,flash:0,t:rnd(0,9),look:0,lunge:0,face:1,fx:1,off:rnd(-34,34),born:free?0:.45,sp:k==="necro"?Math.min(6,RULE.necEvery):k==="kum"?Math.min(6,RULE.sandEvery):k==="healer"?RULE.healEvery:0,cast:0};S.gnomes.push(g);if(!free)puff(x,y,6);return g}
 function push(g,dx,dy,kb){const d=hyp(dx,dy)||1,v=kb/g.m**.6;g.vx+=dx/d*v;g.vy+=dy/d*v;g.charge=0;g.wind=0}
 function hurt(g,d,dx=0,dy=0,kb=0){if(g.dead)return;g.hp-=Math.max(1,d);g.flash=.09;text(g.x+rnd(-8,8),g.y-84,"-"+Math.round(d));if(kb)push(g,dx,dy,kb);if(g.hp<=0)killGnome(g,dx);else sfx("hit")}
-function boom(g){ring(g.x,g.y,100,"#e2622c",.5);pow(g.x,g.y-10,92,"#ff9a4d");pow(g.x,g.y-10,56,"#ffe36b");scraps(g.x,g.y-10,22,["#e2622c","#ffd34d",INKC],260,7);puff(g.x,g.y,10,"#5a4a66",18);sfx("boom");S.shake=.35;for(const b of S.balls)if(!b.dead&&hyp(b.x-g.x,b.y-g.y)<100+b.r)hitBall(b,GS.atk.cy)}
+function boom(g){ring(g.x,g.y,RULE.boomR,"#e2622c",.5);pow(g.x,g.y-10,RULE.boomR*.92,"#ff9a4d");pow(g.x,g.y-10,RULE.boomR*.56,"#ffe36b");scraps(g.x,g.y-10,22,["#e2622c","#ffd34d",INKC],260,7);puff(g.x,g.y,10,"#5a4a66",18);sfx("boom");S.shake=.35;for(const b of S.balls)if(!b.dead&&hyp(b.x-g.x,b.y-g.y)<RULE.boomR+b.r)hitBall(b,g.atk)}
 function killGnome(g,dx=0){if(g.dead)return;g.dead=true;S.dead.push({g,x:g.x,y:g.y,t:0,vx:g.vx*.5+(dx>0?70:dx<0?-70:0),w:dx<0?-1:1});scraps(g.x,g.y-30,13,[...GCOL[g.k],PAPER],190);sfx("die");if(g.k==="patla")boom(g);const v=GNOME[g.k].cost;if(v){const n=v<8?1:v<15?2:v<40?3:5;for(let i=0;i<n;i++)drop(g.x,g.y,v/n)}}
 function drop(x,y,v){const a=rnd(0,TAU),s=rnd(40,130);S.drops.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,v,t:0})}
 function hitMine(m,d){if(m.hp<=0)return;m.hp-=d;m.flash=.12;sfx("clink");scraps(m.x+rnd(-14,14),m.y-24,3,["#efbf3f","#8f8aa8"],120,4);const each=RULE.mineHp/RULE.mineDrops;while(m.next>=-.01&&m.hp<=m.next+.01){m.next-=each;drop(m.x,m.y+20,S.need/RULE.mineDrops)}
@@ -505,12 +515,12 @@ function updGnome(g,dt){g.t+=dt;g.lunge-=dt;g.go=0;g.fx+=(g.face-g.fx)*Math.min(
   g.wet=!g.fly&&inEl(S.water,g.x,g.y);if(g.stun>0){g.stun-=dt;g.dance=false;return}if(kv>70)return;
   const m=(g.wet?RULE.water:1)*(g.slow?RULE.slow:1)*(g.boost?RULE.dance:1);
   if(hyp(g.x-TEE.x,g.y-TEE.y)<56){g.dead=true;if(!S.lab&&!S.demo)S.lives--;S.ouch=.6;S.shake=.45;pow(TEE.x+30,TEE.y-50,60,"#ff8a7a");scraps(g.x,g.y-20,18,["#d8413a",PAPER],240);sfx("hurt",0);if(!S.demo)text(TEE.x+30,TEE.y-130,"-1 can","#ffb7a4",30);return}
-  if(g.sp>0){g.sp-=dt;if(g.sp<=0){if(g.k==="healer"){g.sp=5;ring(g.x,g.y,160,"#6fe0a4",.6);sfx("heal");for(const o of S.gnomes)if(o!==g&&!o.dead&&hyp(o.x-g.x,o.y-g.y)<160&&o.hp<o.max){o.hp=Math.min(o.max,o.hp+o.max*.2);text(o.x,o.y-84,"+"+Math.round(o.max*.2),"#a8ffc9")}}else{g.cast=1.5;sfx("cast")}}}
+  if(g.sp>0){g.sp-=dt;if(g.sp<=0){if(g.k==="healer"){g.sp=RULE.healEvery;ring(g.x,g.y,RULE.healR,"#6fe0a4",.6);sfx("heal");for(const o of S.gnomes)if(o!==g&&!o.dead&&hyp(o.x-g.x,o.y-g.y)<RULE.healR&&o.hp<o.max){o.hp=Math.min(o.max,o.hp+o.max*RULE.healPct);text(o.x,o.y-84,"+"+Math.round(o.max*RULE.healPct),"#a8ffc9")}}else{g.cast=1.5;sfx("cast")}}}
   if(g.cast>0){g.cast-=dt;if(g.cast<=0){
-      if(g.k==="kum"){g.sp=8;for(let i=0;i<24;i++){const a=rnd(0,TAU),r=rnd(50,190),x=clamp(g.x+Math.cos(a)*r,P.x0+60,P.x1-60),y=clamp(g.y+Math.sin(a)*r,P.y0+50,P.y1-50);if(inEl(S.water,x,y)||hyp(x-TEE.x,y-TEE.y)<170)continue;S.sand.push([x,y,rnd(48,70),rnd(32,44)]);puff(x,y,14,"#e6c98a",16);bgDirty=true;break}}
-      if(g.k==="necro"){g.sp=20;const n=6+(Math.random()*5|0);for(let i=0;i<n;i++){const a=i/n*TAU,x=g.x+Math.cos(a)*50,y=g.y+Math.sin(a)*42,f=!blk[cellAt(x,y)],s=addGnome("iskelet",f?x:g.x+rnd(-8,8),f?y:g.y+rnd(-8,8));scraps(s.x,s.y,5,["#7dffa8","#4b3a72"],100)}}}return}
+      if(g.k==="kum"){g.sp=RULE.sandEvery;for(let i=0;i<24;i++){const a=rnd(0,TAU),r=rnd(50,190),x=clamp(g.x+Math.cos(a)*r,P.x0+60,P.x1-60),y=clamp(g.y+Math.sin(a)*r,P.y0+50,P.y1-50);if(inEl(S.water,x,y)||hyp(x-TEE.x,y-TEE.y)<170)continue;S.sand.push([x,y,rnd(48,70),rnd(32,44)]);puff(x,y,14,"#e6c98a",16);bgDirty=true;break}}
+      if(g.k==="necro"){g.sp=RULE.necEvery;const n=RULE.necMin+(Math.random()*(RULE.necMax-RULE.necMin+1)|0);for(let i=0;i<n;i++){const a=i/n*TAU,x=g.x+Math.cos(a)*50,y=g.y+Math.sin(a)*42,f=!blk[cellAt(x,y)],s=addGnome("iskelet",f?x:g.x+rnd(-8,8),f?y:g.y+rnd(-8,8));scraps(s.x,s.y,5,["#7dffa8","#4b3a72"],100)}}}return}
   if(g.charge>0){const b=g.to;g.charge-=dt;if(!b||b.dead){g.charge=0;g.kick=3;return}go(g,b.x,b.y,360*(g.slow?RULE.slow:1),dt);if(Math.random()<dt*20)puff(g.x,g.y,1);
-    if(hyp(b.x-g.x,b.y-g.y)<b.r+g.r+4){const a=Math.atan2(b.y-g.y,b.x-g.x),v=430/Math.sqrt(b.m);g.charge=0;g.kick=5;g.lunge=.3;hitBall(b,g.atk,g);sfx("boing");if(!b.dead){roll(b);b.vx=Math.cos(a)*v;b.vy=Math.sin(a)*v}pow(b.x,b.y,38)}return}
+    if(hyp(b.x-g.x,b.y-g.y)<b.r+g.r+4){const a=Math.atan2(b.y-g.y,b.x-g.x),v=RULE.kick/Math.sqrt(b.m);g.charge=0;g.kick=5;g.lunge=.3;hitBall(b,g.atk,g);sfx("boing");if(!b.dead){roll(b);b.vx=Math.cos(a)*v;b.vy=Math.sin(a)*v}pow(b.x,b.y,38)}return}
   if(g.wind>0){g.wind-=dt;if(g.wind<=0&&g.to&&!g.to.dead)g.charge=1.7;return}
   g.look-=dt;if(g.look<=0||(g.to&&(g.to.dead||g.to.moving))){g.look=.25;g.to=see(g)}
   if(g.kick>0)g.kick-=dt;const b=g.to;
@@ -532,9 +542,9 @@ function makeWave(i){const L=S.L,flag=L.flags.includes(i),out=[];let b=L.b+L.g*(
     if(k==="hizli"){const n=Math.min(4,Math.max(1,b/c|0));for(let q=0;q<n;q++)out.push(k);b-=n*c}else{out.push(k);b-=c}if(k==="necro"){nec=true;S.necAt=i}spec[k]=(spec[k]||0)+1}return{flag,list:out}}
 function updWaves(dt){const L=S.L;if(S.lab||S.demo||!S.started)return;
   for(const s of S.spawn){s.t-=dt;if(s.t<=0){s.done=1;addGnome(s.k,GATE[0]+rnd(-6,14),GATE[1]+rnd(-14,26)).wv=S.wave}}S.spawn=S.spawn.filter(s=>!s.done);S.waveAge+=dt;
-  if(S.wave<L.waves){const hp=S.spawn.reduce((a,s)=>a+GS.hp[GNOME[s.k].hp],0)+S.gnomes.reduce((a,g)=>a+(g.wv===S.wave?g.hp:0),0);if(S.wave&&S.waveAge>5&&hp<S.waveHp*.4)S.waveT=Math.min(S.waveT,2.5);
+  if(S.wave<L.waves){const hp=S.spawn.reduce((a,s)=>a+GNOME[s.k].hp,0)+S.gnomes.reduce((a,g)=>a+(g.wv===S.wave?g.hp:0),0);if(S.wave&&S.waveAge>5&&hp<S.waveHp*.4)S.waveT=Math.min(S.waveT,2.5);
     S.waveT-=dt;const nx=S.wave+1,flag=L.flags.includes(nx);if(flag&&!S.warned&&S.waveT<4.5){S.warned=true;S.waveT=4.5;banner(nx===L.waves?"Son dalga!":"Büyük bir dalga yaklaşıyor!");sfx("horn",0)}
-    if(S.waveT<=0){S.wave=nx;S.warned=false;const w=makeWave(nx);S.waveHp=w.list.reduce((a,k)=>a+GS.hp[GNOME[k].hp],0);S.waveAge=0;S.waveT=22;let t=0;w.list.forEach(k=>{S.spawn.push({k,t});t+=k==="bayrak"?1.7:k==="hizli"?.45:rnd(.8,1.6)})}}
+    if(S.waveT<=0){S.wave=nx;S.warned=false;const w=makeWave(nx);S.waveHp=w.list.reduce((a,k)=>a+GNOME[k].hp,0);S.waveAge=0;S.waveT=22;let t=0;w.list.forEach(k=>{S.spawn.push({k,t});t+=k==="bayrak"?1.7:k==="hizli"?.45:rnd(.8,1.6)})}}
   else if(!S.spawn.length&&!S.gnomes.length&&!S.over){S.over=1;S.overT=2.4;for(const d of S.drops)d.fly=1}
   S.prog=Math.max(S.prog,Math.min(1,(S.wave+(S.wave<L.waves?clamp(1-S.waveT/22,0,1):0))/L.waves))}
 function step(dt){S.t+=dt;S.ouch-=dt;S.flowT-=dt;if(S.dirty&&S.flowT<=0)flow();updWaves(dt);
@@ -548,8 +558,8 @@ function step(dt){S.t+=dt;S.ouch-=dt;S.flowT-=dt;if(S.dirty&&S.flowT<=0)flow();u
   for(const g of S.gnomes)if(!g.dead)updGnome(g,dt);
   for(let i=0;i<S.gnomes.length;i++){const a=S.gnomes[i];if(a.dead||a.born>0)continue;for(let j=i+1;j<S.gnomes.length;j++){const b=S.gnomes[j];if(b.dead||!a.fly!==!b.fly)continue;const dx=b.x-a.x,dy=b.y-a.y,R=(a.r+b.r)*.95;if(Math.abs(dx)>R||Math.abs(dy)>R)continue;const d=hyp(dx,dy)||1;if(d<R){const q=(R-d)*.12;a.x-=dx/d*q;a.y-=dy/d*q;b.x+=dx/d*q;b.y+=dy/d*q}}
     if(!a.fly)for(const w of S.walls){const q=ptSeg(a.x,a.y,w),R=w.t+a.r*.7;if(q.d<R&&q.d>0){a.x=q.x+(a.x-q.x)/q.d*R;a.y=q.y+(a.y-q.y)/q.d*R}}}
-  for(const s of S.shots){if(s.k==="bomb"){s.t+=dt;const p=s.t/s.T;s.x=s.sx+(s.tx-s.sx)*p;s.y=s.sy+(s.ty-s.sy)*p;s.z=Math.sin(Math.min(1,p)*Math.PI)*70;if(p>=1){s.dead=1;ring(s.tx,s.ty,72,"#efbf3f",.4);pow(s.tx,s.ty,62,"#ff9a4d");pow(s.tx,s.ty,34,"#ffe36b");scraps(s.tx,s.ty,12,["#ffd34d","#e2622c",INKC],200);puff(s.tx,s.ty,5,"#6a5a78",13);sfx("boom");
-        for(const g of S.gnomes)if(!g.dead&&hyp(g.x-s.tx,g.y-s.ty)<72+g.r)hurt(g,s.d,g.x-s.tx,g.y-s.ty,s.kb);for(const m of S.mines)if(hyp(m.x-s.tx,m.y-s.ty)<m.r)hitMine(m,s.d)}continue}
+  for(const s of S.shots){if(s.k==="bomb"){s.t+=dt;const p=s.t/s.T;s.x=s.sx+(s.tx-s.sx)*p;s.y=s.sy+(s.ty-s.sy)*p;s.z=Math.sin(Math.min(1,p)*Math.PI)*70;if(p>=1){s.dead=1;ring(s.tx,s.ty,RULE.bombR,"#efbf3f",.4);pow(s.tx,s.ty,RULE.bombR*.86,"#ff9a4d");pow(s.tx,s.ty,RULE.bombR*.47,"#ffe36b");scraps(s.tx,s.ty,12,["#ffd34d","#e2622c",INKC],200);puff(s.tx,s.ty,5,"#6a5a78",13);sfx("boom");
+        for(const g of S.gnomes)if(!g.dead&&hyp(g.x-s.tx,g.y-s.ty)<RULE.bombR+g.r)hurt(g,s.d,g.x-s.tx,g.y-s.ty,s.kb);for(const m of S.mines)if(hyp(m.x-s.tx,m.y-s.ty)<m.r)hitMine(m,s.d)}continue}
     const o=s.to,gone=o.dead||(o.mine&&o.hp<=0);if(!gone){s.gx=o.x;s.gy=o.y-(s.k==="tas"?0:o.mine?14:26)}if(s.gx==null){s.dead=1;continue}
     const dx=s.gx-s.x,dy=s.gy-s.y,d=hyp(dx,dy),q=s.v*dt;s.a=Math.atan2(dy,dx);if(d<=q+6){s.dead=1;if(!gone){pow(s.gx,s.gy,13,"#fffaf0");if(s.k==="tas")hitBall(o,s.d,s.from);else strike(o,s.d,dx,dy,s.kb)}}else{s.x+=dx/d*q;s.y+=dy/d*q}}
   for(const d of S.drops){d.t+=dt;d.x+=d.vx*dt;d.y+=d.vy*dt;const f=Math.max(0,1-5*dt);d.vx*=f;d.vy*=f;d.x=clamp(d.x,P.x0+14,P.x1-14);d.y=clamp(d.y,P.y0+14,P.y1-14)}
@@ -736,18 +746,20 @@ function hud(){if(mode!=="play"&&mode!=="lab")return;const L=S.L,k=[S.lives,S.wa
   $("#wave").classList.toggle("lab",lb);$("#wave span").textContent=lb?"Test alanı":innerWidth<760?`Dalga ${S.wave}/${L.waves}`:`Bölüm ${S.lvl+1}, dalga ${S.wave}/${L.waves}`;$("#wave i").style.width=lb?"0":S.prog*100+"%";
   const f=$("#wave"),q=S.lvl+"_"+S.wave;if(f.dataset.l!==q){f.dataset.l=q;f.querySelectorAll("b").forEach(e=>e.remove());for(const w of L.flags)f.insertAdjacentHTML("beforeend",`<b class="${S.wave>=w?"up":""}" style="left:${w/L.waves*97.5}%"><svg viewBox="0 0 24 38"><path d="M5 3l1 33" class="pl"/><path d="M6 4c5-2 9 2 15-1l-3 7 4 7c-6 2-10-2-15 1z"/></svg></b>`)}
   $("#bSpeed").textContent=speed+"x"}
-const GR={yok:0,ccc:1,cc:1,cd:1,d:2,o:3,op:3,y:4,cy:5,ccy:5,s:5};
-function deal(){const n=S.started?null:S.L;let c=shuffle(S.pool).slice(0,3);if(!c.some(k=>BALL[k].atk!=="yok"))c[0]=pick(S.pool.filter(k=>BALL[k].atk!=="yok"&&!c.includes(k)));S.hand=c;sfx("paper",0);
+/* kart üstündeki 0-5 çubuk, sayının kendisinden çıkar */
+const ESIK={atk:[.01,7.5,15,28,45],hp:[.01,48,80,135,215],rng:[.01,90,145,205,268],spd:[.001,.58,.85,1.3,1.9]},cubuk=(f,v)=>ESIK[f].filter(e=>v>=e).length;
+function deal(){const n=S.started?null:S.L;let c=shuffle(S.pool).slice(0,3);if(!c.some(k=>BALL[k].atk>0))c[0]=pick(S.pool.filter(k=>BALL[k].atk>0&&!c.includes(k)));S.hand=c;sfx("paper",0);
   $("#cards h2").textContent=n?`Bölüm ${S.lvl+1}: ${n.n}`:`Seviye ${S.plv-S.picks+1}`;$("#cards header p").textContent=n?"İlk topunu seç":"Yeni bir top seç";
-  $("#deal").innerHTML=c.map((k,i)=>{const T=BALL[k];return`<button data-i="${i}" id="card${i}" style="--c:${T.c}"><figure><img src="${url("b_"+k)}" alt=""></figure><h3><span>${T.n}</span></h3><p>${T.d}</p><div class="pips">${[["Saldırı",T.atk],["Ağırlık",T.hp],["Menzil",T.rng],["Hız",T.spd]].map(s=>`<span>${s[0]}</span><em role="img" aria-label="${GR[s[1]]}/5">${"<i></i>".repeat(GR[s[1]])}${"<u></u>".repeat(5-GR[s[1]])}</em>`).join("")}</div></button>`}).join("");show("#cards",true);dealAt=performance.now()}
+  $("#deal").innerHTML=c.map((k,i)=>{const T=BALL[k];return`<button data-i="${i}" id="card${i}" style="--c:${T.c}"><figure><img src="${url("b_"+k)}" alt=""></figure><h3><span>${T.n}</span></h3><p>${T.d}</p><div class="pips">${[["Saldırı","atk"],["Ağırlık","hp"],["Menzil","rng"],["Hız","spd"]].map(s=>{const n=cubuk(s[1],T[s[1]]);return`<span>${s[0]}</span><em role="img" aria-label="${n}/5">${"<i></i>".repeat(n)}${"<u></u>".repeat(5-n)}</em>`}).join("")}</div></button>`}).join("");show("#cards",true);dealAt=performance.now()}
 function choose(i){if($("#cards").hidden||!S.hand||!S.hand[i]||performance.now()-dealAt<260)return;S.queue.push(S.hand[i]);S.hand=null;S.teeIn=S.queue.length===1?.8:0;show("#cards",false);sfx("paper",0);
   if(!S.started){S.started=true;if(S.lvl===0&&tips<1){tips=1;toast("Topu tut, geriye doğru çek ve bırak. Noktalar topun nereye çarpıp nereye sekeceğini gösterir.",40)}}else S.picks--}
 const wipe=f=>{const w=$("#wipe");if(calm)return f();w.className="in";sfx("paper",0);setTimeout(()=>{f();requestAnimationFrame(()=>requestAnimationFrame(()=>{w.className="out"}))},340)};
-const HIDE=["#menu","#result","#pause","#lab","#cards","#toast","#banner","#book","#tip"];
+const HIDE=["#menu","#result","#pause","#lab","#cards","#toast","#banner","#book","#tip","#warn"];
 function start(i){mode="play";document.body.className="";speed=1;paused=false;world(LEVELS[i],{lvl:i,pool:[...START,...UNLOCK.slice(0,Math.max(i,save.won))]});for(const s of HIDE)show(s,false);show("#hud",true);hudKey="";fit();S.hold=.6;for(const w of[...S.walls,...rails()])w&&wallSprite(w)}
 function lab(){mode="lab";document.body.className="lab";speed=1;paused=false;world(LAB,{lab:true});S.started=true;for(const s of HIDE)show(s,false);show("#hud",true);show("#lab",true);hudKey="";fit();labRow("b");toast("Alttan bir top seç, tutup çek ve bırak. Cüce de ekleyebilirsin, burada can kaybetmezsin.",8)}
 function labRow(t){$("#labB").setAttribute("aria-pressed",t==="b");$("#labG").setAttribute("aria-pressed",t==="g");$("#labRow").innerHTML=Object.entries(t==="b"?BALL:GNOME).map(([k,T])=>`<button data-k="${t}_${k}"><img src="${url(t+"_"+k)}" alt="">${T.n.replace(/ (Top|Cüce)$/,"")}</button>`).join("");$("#labRow").scrollLeft=0}
-function home(){mode="menu";document.body.className="";paused=false;speed=1;world(LEVELS[4],{demo:true,lvl:3});for(let i=0;i<900;i++){step(1/30);S.fx=[];S.dead=[];S.shake=0}for(const s of["#hud",...HIDE])show(s,false);show("#menu",true);sel=Math.min(save.won,LEVELS.length-1);holes();fit()}
+function home(){mode="menu";document.body.className="";paused=false;speed=1;world(LEVELS[4],{demo:true,lvl:3});for(let i=0;i<900;i++){step(1/30);S.fx=[];S.dead=[];S.shake=0}for(const s of["#hud",...HIDE])show(s,false);show("#menu",true);uyar();sel=Math.min(save.won,LEVELS.length-1);holes();fit()}
+function uyar(){const e=$("#warn p"),n=UYARI.length;if(!n)return;e.textContent=UYARI.slice(0,6).join("\n")+(n>6?`\n…ve ${n-6} satır daha`:"");show("#warn",true)}
 const open=i=>save.all||i<=save.won;
 function holes(){$("#cAll").checked=save.all;if(!open(sel))sel=Math.min(save.won,8);$("#holes").innerHTML=LEVELS.map((L,i)=>`<button id="hole${i}" data-i="${i}" aria-pressed="${i===sel}" aria-label="Bölüm ${i+1}, ${L.n}" ${open(i)?"":"disabled"}>${i+1}</button>`).join("");const L=LEVELS[sel],f=L.fresh.length?L.fresh:["tank","necro","dansci"];
   $("#info").innerHTML=`<div><h2>${L.n}</h2><p>${L.waves} dalga. ${L.fresh.length?"Yeni: "+L.fresh.map(k=>GNOME[k].n).join(", ")+".":"Bütün cüceler bir arada."}</p></div><div>${f.map(k=>`<img src="${url("g_"+k)}" alt="">`).join("")}</div>`;$("#bPlay").textContent=`Bölüm ${sel+1}'i oyna`.replace(/([12578])'i/,(m,d)=>d+({1:"'i",2:"'yi",5:"'i",7:"'yi",8:"'i"})[d]).replace("3'i","3'ü").replace("4'i","4'ü").replace("6'i","6'yı").replace("9'i","9'u")}
@@ -755,14 +767,14 @@ function finish(win){show("#toast",false);const i=S.lvl;let fresh=null;if(win){i
   $("#result h2").textContent=win?(i===LEVELS.length-1?"Saha kurtarıldı!":"Bölüm tamam!"):"Cüceler kazandı";$("#result p").textContent=win?`Bölümü ${S.lives} canla bitirdin.`:`${S.L.waves} dalganın ${Math.max(1,S.wave)}. dalgasında canın bitti.`;
   $("#won").innerHTML=fresh?`<img src="${url("b_"+fresh)}" alt=""><h3>${BALL[fresh].n} havuzuna eklendi</h3><p>${BALL[fresh].d}</p>`:`<img src="${url(win?"b_giga":"g_normal")}" alt="">`;$("#bNext").textContent=win?(i<LEVELS.length-1?"Sonraki bölüm":"Tekrar oyna"):"Tekrar dene";$("#bNext").dataset.i=win&&i<LEVELS.length-1?i+1:i;show("#cards",false);show("#result",true);sfx("paper",0)}
 /* oyun saniyesi → 1x hızda gerçek saniye */
-const secs=t=>num(+(t/RULE.base).toFixed(1))+" sn";
-const bStats=(k)=>{const T=BALL[k];return[T.atk!=="yok"&&["Saldırı",BS.atk[T.atk]],T.rng!=="yok"&&["Menzil",T.rng==="s"?"Sonsuz":BS.rng[T.rng]],T.spd!=="yok"&&["Saldırı aralığı",secs(1/(k==="giga"?1:BS.spd[T.spd]))],T.kb!=="yok"&&["İtme",BS.kb[T.kb]],T.arm&&["Zırh",BS.arm[T.arm]]].filter(Boolean)};
+const secs=t=>num(+(t/RULE.base).toFixed(2))+" sn";
+const bStats=(k)=>{const T=BALL[k];return[T.atk>0&&["Saldırı",num(T.atk)],T.rng>0&&["Menzil",T.rng>=9999?"Sonsuz":num(T.rng)],T.spd>0&&["Saldırı aralığı",secs(1/T.spd)],T.kb>0&&["İtme",num(T.kb)],T.arm>0&&["Zırh",num(T.arm)]].filter(Boolean)};
 function book(t){document.querySelectorAll("#book [data-b]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.b===t));const li=(k,n,d,s)=>`<li><img src="${url(k)}" alt=""><div><h3>${n}</h3><p>${d}</p>${s?`<p>${s}</p>`:""}</div></li>`,j=a=>a.map((s,i)=>(i?s[0].toLocaleLowerCase("tr"):s[0])+" "+s[1]).join(", ");
-  $("#list").innerHTML=t==="e"?FIELD.map(f=>li("e_"+f[0],f[1],f[2])).join(""):t==="b"?Object.entries(BALL).map(([k,T])=>li("b_"+k,T.n,T.d,j([["Can",BS.hp[T.hp]],...bStats(k),["En uzak atış",reachOf(k)]]))).join(""):Object.entries(GNOME).map(([k,T])=>li("g_"+k,T.n,T.d,j([["Can",GS.hp[T.hp]],T.atk!=="yok"&&["Saldırı",GS.atk[T.atk]],T.rng&&["Menzil",GS.rng[T.rng]],T.spd!=="yok"&&["Saldırı aralığı",secs(1/GS.spd[T.spd])],["Hız",GS.walk[T.walk]],["XP",T.cost]].filter(Boolean)))).join("");show("#book",true)}
+  $("#list").innerHTML=t==="e"?FIELD.map(f=>li("e_"+f[0],f[1],f[2])).join(""):t==="b"?Object.entries(BALL).map(([k,T])=>li("b_"+k,T.n,T.d,j([["Can",num(T.hp)],...bStats(k),["En uzak atış",reachOf(k)]]))).join(""):Object.entries(GNOME).map(([k,T])=>li("g_"+k,T.n,T.d,j([["Can",num(T.hp)],T.atk>0&&["Saldırı",num(T.atk)],T.rng>0&&["Menzil",num(T.rng)],T.spd>0&&["Saldırı aralığı",secs(1/T.spd)],["Hız",num(T.walk)],["XP",num(T.cost)]].filter(Boolean)))).join("");show("#book",true)}
 function pause(v){if(mode!=="play"&&mode!=="lab"||!$("#result").hidden)return;paused=v;if(v)S.aim=null;show("#pause",v)}
 /* imleç bir topun üstündeyken statları */
 function tipCard(){const b=!S.aim&&!paused&&mouse.on&&(mode==="play"||mode==="lab")&&$("#cards").hidden&&$("#result").hidden?S.balls.find(b=>!b.dead&&hyp(b.x-mouse.x,b.y-(b.k==="kanat"?18:0)-mouse.y)<b.r+10):null;S.hover=b||null;if(!b){if(tipFor){tipFor=null;show("#tip",false)}return}
-  const e=$("#tip"),T=BALL[b.k],hp=Math.max(1,Math.round(b.hp));if(tipFor!==b){tipFor=b;e.innerHTML=`<h3>${T.n}</h3><dl><dt>Can</dt><dd id="tHp"></dd>${bStats(b.k).map(s=>`<dt>${s[0]}</dt><dd>${s[1]}</dd>`).join("")}${b.k==="cifte"?`<dt>Atış hakkı</dt><dd id="tEx"></dd>`:""}${b.k==="influ"?`<dt>Boncuk</dt><dd>${RULE.vlogXp} XP, ${secs(RULE.vlogEvery)}</dd>`:""}${b.k==="dond"?`<dt>Yavaşlatma</dt><dd>%40</dd>`:""}</dl>`;show("#tip",true)}
+  const e=$("#tip"),T=BALL[b.k],hp=Math.max(1,Math.round(b.hp));if(tipFor!==b){tipFor=b;e.innerHTML=`<h3>${T.n}</h3><dl><dt>Can</dt><dd id="tHp"></dd>${bStats(b.k).map(s=>`<dt>${s[0]}</dt><dd>${s[1]}</dd>`).join("")}${b.k==="cifte"?`<dt>Atış hakkı</dt><dd id="tEx"></dd>`:""}${b.k==="influ"?`<dt>Boncuk</dt><dd>${num(RULE.vlogXp)} XP, ${secs(RULE.vlogEvery)}</dd>`:""}${b.k==="dond"?`<dt>Yavaşlatma</dt><dd>%${Math.round((1-RULE.slow)*100)}</dd>`:""}</dl>`;show("#tip",true)}
   $("#tHp").textContent=hp+"/"+b.max;const ex=$("#tEx");if(ex)ex.textContent=b.extra;const X=V.x+b.x*V.s,Y=V.y+b.y*V.s,w=e.offsetWidth,h=e.offsetHeight,g=(b.r+24)*V.s;e.style.transform=`translate(${clamp(X+g+w>innerWidth-8?X-g-w:X+g,8,Math.max(8,innerWidth-w-8))}px,${clamp(Y-h/2,60,Math.max(60,innerHeight-h-8))}px)`}
 
 /* ============ 8. GİRDİ: tut, çek, bırak ============ */
@@ -777,7 +789,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("#book").hidden)show("
 addEventListener("resize",()=>{fit();hudKey=""});document.addEventListener("visibilitychange",()=>{if(document.hidden)pause(true)});
 const on=(s,f)=>$(s).addEventListener("click",f);
 on("#deal",e=>{const b=e.target.closest("button");if(b)choose(+b.dataset.i)});on("#holes",e=>{const b=e.target.closest("button");if(b&&!b.disabled){sel=+b.dataset.i;holes();sfx("paper")}});
-on("#bPlay",()=>wipe(()=>start(sel)));on("#bLab",()=>wipe(lab));on("#bBook",()=>book("b"));on("#bShut",()=>show("#book",false));on("#book header",e=>{const t=e.target.dataset.b;if(t)book(t)});
+on("#bPlay",()=>wipe(()=>start(sel)));on("#bLab",()=>wipe(lab));on("#bBook",()=>book("b"));on("#bShut",()=>show("#book",false));on("#bWarn",()=>{UYARI.length=0;show("#warn",false)});on("#book header",e=>{const t=e.target.dataset.b;if(t)book(t)});
 on("#bNext",e=>{const i=+e.target.dataset.i;wipe(()=>start(i))});on("#bHome",()=>wipe(home));on("#bHome2",()=>wipe(home));on("#bResume",()=>pause(false));on("#bRetry",()=>wipe(()=>mode==="lab"?lab():start(S.lvl)));on("#bPause",()=>pause(!paused));
 on("#bSpeed",()=>{speed=speed===1?2:1});on("#bMute",()=>{mute=save.mute=!mute;keep();muteIcon()});$("#cAll").addEventListener("change",e=>{save.all=e.target.checked;keep();holes()});
 on("#labB",()=>labRow("b"));on("#labG",()=>labRow("g"));on("#labC",()=>{S.balls=[];S.gnomes=[];S.shots=[];S.drops=[];S.queue=[];S.aim=null;S.dirty=true});
@@ -797,10 +809,14 @@ function tick(dt){if(paused)return;const wait=!$("#cards").hidden;pull();
 /* oyun adı: elle kesilmiş harfler */
 function logo(){delete SP.logo;const s=bake("logo",620,250,310,130,x=>{const w=(t,y,z,cs,sp)=>{x.font=`900 ${z}px Grandstander,"Arial Rounded MT Bold",sans-serif`;x.textAlign="center";x.textBaseline="middle";const ws=[...t].map(c=>x.measureText(c).width*sp),tot=ws.reduce((a,b)=>a+b,0);for(const pass of[0,1,2,3]){let X=-tot/2;[...t].forEach((c,i)=>{x.save();x.translate(X+ws[i]/2,y+(i&1?-1:1)*z*.035);x.rotate((i&1?1:-1)*(.05+.02*(i%3)));if(pass===0){x.strokeStyle=INKC;x.lineWidth=z*.24;x.strokeText(c,z*.02,z*.05)}if(pass===1){x.fillStyle=mix(cs[i%cs.length],"#fff4d6",.55);x.fillText(c,0,0)}if(pass===2){x.fillStyle=cs[i%cs.length];x.fillText(c,z*.018,z*.022)}if(pass===3){x.globalCompositeOperation="source-atop";x.globalAlpha=.28;x.fillStyle=INKC}x.restore();X+=ws[i]})}};w("Golf",-66,112,["#9ccf6a","#efbf3f","#9ccf6a","#efbf3f"],.96);w("Gnomes",52,122,["#d8413a","#e2622c","#d8413a","#e8639f","#d8413a","#e2622c"],.95);x.save();x.translate(206,-52);x.rotate(.16);part(x,bl(-50,-26,-10,-34,44,-28,54,2,40,28,-8,30,-48,22,-56,-2),INKC,{dab:0,hi:"#6b4f8c"});x.font=`900 46px Grandstander,sans-serif`;x.textAlign="center";x.textBaseline="middle";x.fillStyle="#fffaf0";x.fillText("vs",0,3);x.restore()},{k:2,edge:8,wob:1.500,tex:.5});$("#logo").src=s.c.toDataURL()}
 {const[c,x]=mk(256,256);x.drawImage(gouache(),0,0,512,512,0,0,256,256);document.documentElement.style.setProperty("--tex",`url(${c.toDataURL("image/jpeg",.8)})`)}
-mute=save.mute;muteIcon();initGL();home();logo();document.fonts?.load("900 40px Grandstander").then(()=>{logo();hudKey=""}).catch(()=>{});
-const hot=self.claude?.hot;hot?.snapshot?.(()=>({lvl:mode==="play"?S.lvl:-1}));hot?.ready?.(d=>{if(d&&d.lvl>=0)start(d.lvl)});
-$("#wipe").className="out";requestAnimationFrame(frame);
-window.GVG={shuffle,get S(){return S},get mode(){return mode},step,collect,start,lab,home,addBall,addGnome,shoot,trace,mouse,LEVELS,BALL,GNOME,START,UNLOCK,RULE,BS,GS,TEE,P,GATE,reachOf,tick,paint,present,world,choose,save,V:()=>V,inEl,ptSeg,dist:(x,y)=>dist[cellAt(x,y)]};
+mute=save.mute;muteIcon();world(LEVELS[0],{demo:true});
+window.GVG={shuffle,get S(){return S},get mode(){return mode},step,collect,start,lab,home,addBall,addGnome,shoot,trace,mouse,LEVELS,BALL,GNOME,START,UNLOCK,RULE,AYAR,BIRIM,UYARI,ayarla,cubuk,TEE,P,GATE,reachOf,tick,paint,present,world,choose,save,V:()=>V,inEl,ptSeg,dist:(x,y)=>dist[cellAt(x,y)]};
+/* açılış: yayındaki sürüm önce yanındaki ayarlar.txt dosyasını okur; dosya gelmezse içindeki değerlerle açılır */
+(async()=>{const m=document.querySelector('meta[name="ayarlar"]');if(m)try{const c=new AbortController(),t=setTimeout(()=>c.abort(),3000),r=await fetch(m.content+"?"+Date.now(),{cache:"no-store",signal:c.signal});
+    if(r.ok){const b=await r.arrayBuffer();let s;try{s=new TextDecoder("utf-8",{fatal:true}).decode(b)}catch(e){s=new TextDecoder("windows-1254").decode(b)}UYARI.length=0;ayarla(s)}else UYARI.push("Dosya bulunamadı, oyunun içindeki değerler kullanılıyor.");clearTimeout(t)}catch(e){}
+  initGL();home();logo();document.fonts?.load("900 40px Grandstander").then(()=>{logo();hudKey=""}).catch(()=>{});
+  const hot=self.claude?.hot;hot?.snapshot?.(()=>({lvl:mode==="play"?S.lvl:-1}));hot?.ready?.(d=>{if(d&&d.lvl>=0)start(d.lvl)});
+  $("#wipe").className="out";requestAnimationFrame(frame);window.GVG.hazir=true})();
 }
 </script>
 </body>

@@ -1,0 +1,232 @@
+# GOLF VS GNOMES AYARLARI
+#
+# Nasıl değiştirilir:
+#   1. "=" işaretinin sağındaki sayıyı değiştirin.
+#   2. Kaydedin (GitHub'da yeşil "Commit changes" düğmesi).
+#   3. Bir iki dakika bekleyip oyunu yenileyin.
+#
+# Soldaki adları ve [köşeli parantezli] başlıkları değiştirmeyin.
+# Yanlış yazılan satır oyunu bozmaz: atlanır ve ana menüde hangi satır olduğu yazar.
+# "#" işaretinden sonrası nottur, oyun onu okumaz.
+#
+# Süreler saniyedir (oyun 1x hızdayken).
+# Saldırı aralığı: kaç saniyede bir vurduğu. Küçülürse daha sık vurur.
+# Topun canı ağırlığını ve boyunu da belirler: canı artan top büyür ve ağırlaşır.
+# Menzil ve alanlar oyun birimidir, saha 1600'e 900 birimdir.
+
+[Genel]
+Can hakkı                   = 5        # kaç cüce geçerse bölüm kaybedilir
+Oyun hızı                   = 2        # büyürse her şey birlikte hızlanır
+Seviye aralığı              = 9        # iki seviye atlama arasında hedeflenen süre
+Çarpma hasarı yüzdesi       = 100      # giden topun cüceye çarpınca verdiği hasar
+Çarpınca sersemleme         = 0,375    # çarpılan cüce bu kadar süre donup kalır
+Altın madeni canı           = 320
+Cüce görüş mesafesi         = 200
+Kum yavaşlatması            = 1,8      # 1 = kumun etkisi yok
+Trambolin gücü              = 520
+Nişan alırken zaman yüzdesi = 10       # 100 = yavaşlama yok
+Kart seçerken zaman yüzdesi = 3        # 100 = yavaşlama yok, 0 = tamamen durur
+
+# ============================================================
+# TOPLAR
+# ============================================================
+
+[Çifte Çekmeli]
+Can             = 100
+Saldırı         = 20
+Menzil          = 175
+Saldırı aralığı = 0,5
+İtme            = 70
+Zırh            = 0
+En uzak atış    = 2050
+Durma alanı     = 62       # durunca hasar verdiği dairenin yarıçapı
+
+[Bombacı Top]
+Can             = 60
+Saldırı         = 20
+Menzil          = 235
+Saldırı aralığı = 1,111
+İtme            = 140
+Zırh            = 0
+En uzak atış    = 2350
+Patlama alanı   = 72
+
+[Influencer Top]
+Can            = 60
+Zırh           = 0
+En uzak atış   = 2350
+Boncuk XP      = 5
+Boncuk aralığı = 2,5
+
+[Boksör Top]
+Can             = 100
+Saldırı         = 36
+Menzil          = 115
+Saldırı aralığı = 0,5
+İtme            = 320
+Zırh            = 3        # yediği her vuruştan düşülür
+En uzak atış    = 2050
+
+[Tuğla Top]
+Can          = 170
+Zırh         = 7
+En uzak atış = 1750
+
+[Dondurma Top]
+Can                = 170
+Menzil             = 235      # yavaşlatma alanı
+Zırh               = 0
+En uzak atış       = 1750
+Yavaşlatma yüzdesi = 40
+
+[Sniper Top]
+Can             = 35
+Saldırı         = 36
+Menzil          = sonsuz
+Saldırı aralığı = 2,5
+İtme            = 200
+Zırh            = 0
+En uzak atış    = 2600
+
+[Kanatlı Top]
+Can             = 60
+Saldırı         = 5
+Menzil          = 460
+Saldırı aralığı = 0,3125
+İtme            = 0
+Zırh            = 0
+En uzak atış    = 2350
+
+[Hayalet Top]
+Can             = 100
+Saldırı         = 22
+Menzil          = 175
+Saldırı aralığı = 0,5
+İtme            = 0
+Zırh            = 0
+En uzak atış    = 2050
+
+[Elastik Top]
+Can                      = 260
+Saldırı                  = 10
+Menzil                   = 115
+Saldırı aralığı          = 4,167
+İtme                     = 320
+Zırh                     = 0
+En uzak atış             = 1500
+Sekişte hızlanma yüzdesi = 18
+
+[Giga Chad]
+Can             = 100
+Saldırı         = 10
+Menzil          = 300
+Saldırı aralığı = 0,5
+İtme            = 0
+Zırh            = 0
+En uzak atış    = 2050
+
+# ============================================================
+# CÜCELER
+# ============================================================
+
+[Normal Cüce]
+Can             = 100
+Saldırı         = 8
+Saldırı aralığı = 0,5
+Yürüme hızı     = 38
+XP              = 10       # öldürünce verdiği XP, dalgada kapladığı yer de budur
+
+[Menzilli Cüce]
+Can             = 50
+Saldırı         = 8
+Menzil          = 160
+Saldırı aralığı = 0,5
+Yürüme hızı     = 38
+XP              = 14
+
+[Hızlı Cüce]
+Can             = 28
+Saldırı         = 5
+Saldırı aralığı = 0,8333
+Yürüme hızı     = 82
+XP              = 6
+
+[Tank Cüce]
+Can             = 170
+Saldırı         = 5
+Saldırı aralığı = 0,8333
+Yürüme hızı     = 25
+XP              = 18
+
+[Patlayan Cüce]
+Can           = 50
+Saldırı       = 48
+Yürüme hızı   = 38
+XP            = 14
+Patlama alanı = 100
+
+[Dansçı Cüce]
+Can                 = 170
+Yürüme hızı         = 55
+XP                  = 16
+Hızlandırma yüzdesi = 50
+Dans alanı          = 240
+
+[Uçan Cüce]
+Can             = 100
+Saldırı         = 8
+Menzil          = 160
+Saldırı aralığı = 0,5
+Yürüme hızı     = 38
+XP              = 17
+
+[Healer Cüce]
+Can                 = 170
+Saldırı             = 5
+Menzil              = 160
+Saldırı aralığı     = 0,8333
+Yürüme hızı         = 38
+XP                  = 20
+İyileştirme yüzdesi = 20
+İyileştirme aralığı = 2,5
+İyileştirme alanı   = 160
+
+[Futbolcu Cüce]
+Can           = 100
+Saldırı       = 20
+Yürüme hızı   = 38
+XP            = 20
+Fırlatma gücü = 430
+
+[Kum Büyücüsü]
+Can             = 100
+Saldırı         = 5
+Menzil          = 160
+Saldırı aralığı = 0,8333
+Yürüme hızı     = 25
+XP              = 16
+Büyü aralığı    = 4
+
+[Necromancer Cüce]
+Can             = 100
+Saldırı         = 3
+Menzil          = 160
+Saldırı aralığı = 0,8333
+Yürüme hızı     = 25
+XP              = 60
+En az iskelet   = 6
+En çok iskelet  = 10
+Çağırma aralığı = 10
+
+[Bayrakçı Cüce]
+Can             = 100
+Saldırı         = 8
+Saldırı aralığı = 0,5
+Yürüme hızı     = 38
+XP              = 10
+
+[İskelet Cüce]
+Can             = 50
+Saldırı         = 5
+Saldırı aralığı = 0,5
+Yürüme hızı     = 38
