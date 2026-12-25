@@ -23,7 +23,8 @@ Seviye aralığı              = 9        # iki seviye atlama arasında hedeflen
 Altın madeni canı           = 320
 Cüce görüş mesafesi         = 200
 Kum yavaşlatması            = 1,8      # 1 = kumun etkisi yok
-Trambolin gücü              = 520
+Trambolin sekme yüzdesi     = 100      # çarpan topun koruduğu hız: 100 = hiç yavaşlamaz, 100 üstü hızlandırır
+Duvar sekme yüzdesi         = 74       # duvara dik çarpan topun koruduğu hız
 Nişan alırken zaman yüzdesi = 10       # 100 = yavaşlama yok
 Kart seçerken zaman yüzdesi = 3        # 100 = yavaşlama yok, 0 = tamamen durur
 Sekiş sonrası nişan izi     = 190      # ilk sekişten sonra gösterilen yolun uzunluğu, 0 = hiç gösterme
