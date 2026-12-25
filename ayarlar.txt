@@ -26,6 +26,7 @@ Kum yavaşlatması            = 1,8      # 1 = kumun etkisi yok
 Trambolin gücü              = 520
 Nişan alırken zaman yüzdesi = 10       # 100 = yavaşlama yok
 Kart seçerken zaman yüzdesi = 3        # 100 = yavaşlama yok, 0 = tamamen durur
+Sekiş sonrası nişan izi     = 190      # ilk sekişten sonra gösterilen yolun uzunluğu, 0 = hiç gösterme
 
 # ============================================================
 # TOPLAR
