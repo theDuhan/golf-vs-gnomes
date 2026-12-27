@@ -16,31 +16,31 @@
 # Geliştirme fiyatları: her topun üç yolu var, "40 / 90" o yolun ilk ve ikinci geliştirmesidir.
 
 [Genel]
-Can hakkı                                                   = 5        # kaç cüce geçerse bölüm kaybedilir
-Oyun hızı                                                   = 2        # büyürse her şey birlikte hızlanır
-Harita büyüklüğü yüzdesi                                    = 150      # 100 = eski harita, 150 = %50 büyük
-Başlangıç parası                                            = 120      # 1. bölümde kasadaki para
-Bölüm başına ek başlangıç parası                            = 25       # her bölüm bu kadar fazla parayla başlar
-Dalga ödülü                                                 = 25       # bir dalganın bütün cüceleri ölünce düşen para
-Dalga ödülü artışı                                          = 5        # her dalgada ödüle eklenen para
-Satış yüzdesi                                               = 70       # canı tam olan top, ödenenin bu kadarına satılır
-Çarpma hasarı yüzdesi                                       = 100      # giden topun cüceye çarpınca verdiği hasar
-Çarpınca sersemleme                                         = 0,375    # çarpılan cüce bu kadar süre donup kalır
-Altın madeni canı                                           = 320
-Altın madeni parası                                         = 70       # madeni tamamen yıkınca kazanılan toplam
-Cüce görüş mesafesi                                         = 200
-Kum yavaşlatması                                            = 1,8      # 1 = kumun etkisi yok
-Trambolin sekme yüzdesi                                     = 100      # çarpan topun koruduğu hız: 100 = hiç yavaşlamaz, 100 üstü hızlandırır
-Duvar sekme yüzdesi                                         = 74       # duvara dik çarpan topun koruduğu hız
-Nişan alırken zaman yüzdesi                                 = 10       # 100 = yavaşlama yok
-Geliştirme paneli açıkken zaman yüzdesi                     = 12       # 100 = yavaşlama yok, 0 = tamamen durur
-Co-op'ta nişan alırken zaman yüzdesi                        = 45
-Co-op'ta oyuncu başına ek cüce yüzdesi                      = 50
-Co-op'ta oyuncu başına ek cüce statı yüzdesi                = 50
-Co-op'ta oyuncu başına ek başlangıç ve dalga parası yüzdesi = 100
-Sekiş sonrası nişan izi                                     = 260      # ilk sekişten sonra gösterilen yolun uzunluğu, 0 = hiç gösterme
-Boss'un üsse verdiği hasar                                  = 3        # boss üsse ulaşınca giden can
-Cüce parçalarının kalma süresi                              = 20
+Can hakkı                                    = 5        # kaç cüce geçerse bölüm kaybedilir
+Oyun hızı                                    = 2        # büyürse her şey birlikte hızlanır
+Harita büyüklüğü yüzdesi                     = 150      # 100 = eski harita, 150 = %50 büyük
+Başlangıç parası                             = 120      # 1. bölümde kasadaki para
+Bölüm başına ek başlangıç parası             = 25       # her bölüm bu kadar fazla parayla başlar
+Dalga ödülü                                  = 25       # bir dalganın bütün cüceleri ölünce düşen para
+Dalga ödülü artışı                           = 5        # her dalgada ödüle eklenen para
+Satış yüzdesi                                = 70       # canı tam olan top, ödenenin bu kadarına satılır
+Çarpma hasarı yüzdesi                        = 100      # giden topun cüceye çarpınca verdiği hasar
+Çarpınca sersemleme                          = 0,375    # çarpılan cüce bu kadar süre donup kalır
+Altın madeni canı                            = 320
+Altın madeni parası                          = 70       # madeni tamamen yıkınca kazanılan toplam
+Cüce görüş mesafesi                          = 200
+Kum yavaşlatması                             = 1,8      # 1 = kumun etkisi yok
+Trambolin sekme yüzdesi                      = 100      # çarpan topun koruduğu hız: 100 = hiç yavaşlamaz, 100 üstü hızlandırır
+Duvar sekme yüzdesi                          = 74       # duvara dik çarpan topun koruduğu hız
+Nişan alırken zaman yüzdesi                  = 10       # 100 = yavaşlama yok
+Geliştirme paneli açıkken zaman yüzdesi      = 12       # 100 = yavaşlama yok, 0 = tamamen durur
+Co-op'ta nişan alırken zaman yüzdesi         = 45
+Co-op'ta oyuncu başına ek cüce yüzdesi       = 50
+Co-op'ta oyuncu başına ek cüce statı yüzdesi = 50
+Co-op'ta oyuncu başına ek para yüzdesi       = 120      # başlangıç, dalga ödülü ve cücelerden düşen para
+Sekiş sonrası nişan izi                      = 260      # ilk sekişten sonra gösterilen yolun uzunluğu, 0 = hiç gösterme
+Boss'un üsse verdiği hasar                   = 3        # boss üsse ulaşınca giden can
+Cüce parçalarının kalma süresi               = 20
 
 [Golfçü]
 Saldırı         = 20
@@ -53,6 +53,7 @@ Saldırı aralığı = 0,625
 # ============================================================
 
 [Çifte Çekmeli]
+Açıldığı bölüm         = 1        # mağazaya geldiği bölüm: 1 = baştan açık, 99 = hiç gelmez
 Fiyat                  = 50       # mağazadaki fiyatı
 Can                    = 100
 Saldırı                = 20
@@ -67,6 +68,7 @@ Geliştirme 2 fiyatları = 35 / 80
 Geliştirme 3 fiyatları = 35 / 60
 
 [Bombacı Top]
+Açıldığı bölüm         = 2
 Fiyat                  = 60
 Can                    = 60
 Saldırı                = 20
@@ -81,6 +83,7 @@ Geliştirme 2 fiyatları = 35 / 60
 Geliştirme 3 fiyatları = 60 / 110
 
 [Influencer Top]
+Açıldığı bölüm         = 2
 Fiyat                  = 50
 Can                    = 60
 Zırh                   = 0
@@ -92,6 +95,7 @@ Geliştirme 2 fiyatları = 30 / 50
 Geliştirme 3 fiyatları = 50 / 90
 
 [Tuğla Top]
+Açıldığı bölüm         = 3
 Fiyat                  = 45
 Can                    = 170
 Zırh                   = 7
@@ -101,6 +105,7 @@ Geliştirme 2 fiyatları = 40 / 50
 Geliştirme 3 fiyatları = 40 / 45
 
 [Kanatlı Top]
+Açıldığı bölüm         = 3
 Fiyat                  = 70
 Can                    = 60
 Saldırı                = 5
@@ -114,6 +119,7 @@ Geliştirme 2 fiyatları = 45 / 80
 Geliştirme 3 fiyatları = 55 / 85
 
 [Hayalet Top]
+Açıldığı bölüm         = 4
 Fiyat                  = 70
 Can                    = 100
 Saldırı                = 22
@@ -127,6 +133,7 @@ Geliştirme 2 fiyatları = 55 / 70
 Geliştirme 3 fiyatları = 35 / 120
 
 [Koç Top]
+Açıldığı bölüm         = 4
 Fiyat                  = 35
 Can                    = 60
 Saldırı                = 10
@@ -140,6 +147,7 @@ Geliştirme 2 fiyatları = 35 / 30
 Geliştirme 3 fiyatları = 60 / 70
 
 [Slime Top]
+Açıldığı bölüm         = 4
 Fiyat                  = 65
 Can                    = 100
 Saldırı                = 20
@@ -154,6 +162,7 @@ Geliştirme 2 fiyatları = 40 / 40
 Geliştirme 3 fiyatları = 45 / 70
 
 [Elastik Top]
+Açıldığı bölüm           = 5
 Fiyat                    = 60
 Can                      = 260
 Saldırı                  = 10
@@ -168,6 +177,7 @@ Geliştirme 2 fiyatları   = 45 / 60
 Geliştirme 3 fiyatları   = 35 / 60
 
 [Healer Top]
+Açıldığı bölüm         = 5
 Fiyat                  = 65
 Can                    = 100
 Saldırı                = 5
@@ -183,6 +193,7 @@ Geliştirme 2 fiyatları = 40 / 70
 Geliştirme 3 fiyatları = 55 / 40
 
 [Dondurma Top]
+Açıldığı bölüm         = 5
 Fiyat                  = 75
 Can                    = 170
 Menzil                 = 235      # yavaşlatma alanı
@@ -194,6 +205,7 @@ Geliştirme 2 fiyatları = 55 / 60
 Geliştirme 3 fiyatları = 45 / 70
 
 [Top Kampı]
+Açıldığı bölüm         = 6
 Fiyat                  = 80
 Can                    = 170
 Zırh                   = 0
@@ -205,6 +217,7 @@ Geliştirme 2 fiyatları = 70 / 85
 Geliştirme 3 fiyatları = 55 / 70
 
 [Sniper Top]
+Açıldığı bölüm         = 6
 Fiyat                  = 90
 Can                    = 35
 Saldırı                = 36
@@ -218,6 +231,7 @@ Geliştirme 2 fiyatları = 70 / 70
 Geliştirme 3 fiyatları = 80 / 110
 
 [Boksör Top]
+Açıldığı bölüm         = 7
 Fiyat                  = 85
 Can                    = 100
 Saldırı                = 36
@@ -231,6 +245,7 @@ Geliştirme 2 fiyatları = 80 / 60
 Geliştirme 3 fiyatları = 50 / 90
 
 [Boğa Top]
+Açıldığı bölüm         = 7
 Fiyat                  = 80
 Can                    = 170
 Menzil                 = 270
@@ -243,6 +258,7 @@ Geliştirme 2 fiyatları = 70 / 60
 Geliştirme 3 fiyatları = 45 / 65
 
 [Disko Topu]
+Açıldığı bölüm         = 8
 Fiyat                  = 80
 Can                    = 170
 Menzil                 = 235
@@ -254,6 +270,7 @@ Geliştirme 2 fiyatları = 50 / 70
 Geliştirme 3 fiyatları = 85 / 90
 
 [Yatırımcı Top]
+Açıldığı bölüm         = 8
 Fiyat                  = 75
 Can                    = 100
 Saldırı                = 5
@@ -267,6 +284,7 @@ Geliştirme 2 fiyatları = 60 / 40
 Geliştirme 3 fiyatları = 40 / 50
 
 [Kaya Top]
+Açıldığı bölüm         = 9
 Fiyat                  = 110
 Can                    = 170
 Saldırı                = 36
@@ -280,6 +298,7 @@ Geliştirme 2 fiyatları = 50 / 120
 Geliştirme 3 fiyatları = 120 / 80
 
 [Giga Chad]
+Açıldığı bölüm         = 9
 Fiyat                  = 130
 Can                    = 100
 Saldırı                = 10
@@ -446,7 +465,7 @@ Para            = 110
 Grup sayısı     = 50
 
 [Ölüm Cücesi]
-Can             = 1100
+Can             = 850
 Saldırı         = 22
 Menzil          = 190
 Saldırı aralığı = 0,625
