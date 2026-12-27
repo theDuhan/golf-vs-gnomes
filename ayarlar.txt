@@ -34,10 +34,11 @@ Trambolin sekme yüzdesi                      = 100      # çarpan topun korudu�
 Duvar sekme yüzdesi                          = 74       # duvara dik çarpan topun koruduğu hız
 Nişan alırken zaman yüzdesi                  = 10       # 100 = yavaşlama yok
 Geliştirme paneli açıkken zaman yüzdesi      = 12       # 100 = yavaşlama yok, 0 = tamamen durur
-Co-op'ta nişan alırken zaman yüzdesi         = 45
+Co-op'ta nişan alırken zaman yüzdesi         = 100      # 100 = yavaşlama yok
 Co-op'ta oyuncu başına ek cüce yüzdesi       = 50
 Co-op'ta oyuncu başına ek cüce statı yüzdesi = 50
-Co-op'ta oyuncu başına ek para yüzdesi       = 120      # başlangıç, dalga ödülü ve cücelerden düşen para
+Co-op'ta oyuncu başına ek fiyat yüzdesi      = 100      # 100 = co-op'ta top ve geliştirme fiyatları 2 katı
+Co-op'ta oyuncu başına ek para yüzdesi       = 100      # 100 = co-op'ta kazanılan para 2 katı, iki kasaya da girer
 Sekiş sonrası nişan izi                      = 260      # ilk sekişten sonra gösterilen yolun uzunluğu, 0 = hiç gösterme
 Boss'un üsse verdiği hasar                   = 3        # boss üsse ulaşınca giden can
 Cüce parçalarının kalma süresi               = 20
@@ -456,7 +457,7 @@ Yürüme hızı     = 17
 Para            = 150
 
 [Cüce Başkan]
-Can             = 600
+Can             = 500
 Saldırı         = 6
 Saldırı aralığı = 0,5
 Zırh            = 2
