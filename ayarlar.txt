@@ -690,8 +690,8 @@ Geliştirme fiyatı yüzdesi = 100
 [Bölüm 2: Sürü Çayırı]
 Başlangıç parası          = 60
 Dalga sayısı              = 7
-İlk dalganın gücü         = 14
-Her dalgada artış         = 6
+İlk dalganın gücü         = 24
+Her dalgada artış         = 15
 Dalga arası süre          = 13
 Dalga ödülü yüzdesi       = 45
 Geliştirme fiyatı yüzdesi = 100
