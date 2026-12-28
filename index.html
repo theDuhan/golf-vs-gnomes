@@ -1223,7 +1223,9 @@ function start(i,o={}){mode="play";document.body.className="";speed=1;paused=fal
   banner(`Bölüm ${i+1}: ${LEVELS[i].n}`);if(!NET?.guest){if(i===0&&tips<1)toast("Alttaki mağazadan ilk topunu al. İlk topu alınca cüceler yola çıkar.",60);else{const y=acilan(i+1).map(k=>BALL[k].n).join(", "),ip=LEVELS[i].ip;if(ip)toast((y?`Yeni top: ${y}. `:"")+ip,14)}}}
 function lab(){mode="lab";document.body.className="lab";speed=1;paused=false;S&&closeUp();world(LAB,{lab:true});S.started=true;for(const s of HIDE)show(s,false);show("#hud",true);show("#lab",true);hudKey="";fit();labRow("b");toast("Alttan bir top seç ve fırlat. Sahadaki topa tıklayıp geliştirmelerini dene, burada hepsi bedava.",9)}
 function labRow(t){$("#labB").setAttribute("aria-pressed",t==="b");$("#labG").setAttribute("aria-pressed",t==="g");$("#labRow").innerHTML=Object.entries(t==="b"?BALL:GNOME).filter(e=>!e[1].gizli).map(([k,T])=>`<button data-k="${t}_${k}"><img src="${url(t+"_"+k)}" alt="">${kisa(T.n)}</button>`).join("");$("#labRow").scrollLeft=0}
-function home(){NET?.kapat?.();mode="menu";document.body.className="";paused=false;speed=1;S&&closeUp();ME=0;world(LEVELS[4],{demo:true,lvl:3});for(let i=0;i<700;i++){step(1/30);S.fx=[];S.dead=[];S.shake=0}for(const s of["#hud",...HIDE])show(s,false);show("#menu",true);uyar();sel=Math.min(save.won,LEVELS.length-1);holes();fit()}
+/* menünün arkasında oynayan saha; bölümlerden bağımsız */
+const VITRIN={n:"Menü",waves:0,flags:[],pool:[],fresh:[],tema:3,edge:"su,cit,su,su",golfcu:[1392,500],walls:[],water:[[330,640,250,160],[700,250,230,130],[830,680,190,120],[1130,300,170,140],[1150,740,130,70]]};
+function home(){NET?.kapat?.();mode="menu";document.body.className="";paused=false;speed=1;S&&closeUp();ME=0;world(VITRIN,{demo:true,lvl:3});for(let i=0;i<700;i++){step(1/30);S.fx=[];S.dead=[];S.shake=0}for(const s of["#hud",...HIDE])show(s,false);show("#menu",true);uyar();sel=Math.min(save.won,LEVELS.length-1);holes();fit()}
 function uyar(){const e=$("#warn p"),n=UYARI.length;if(!n)return;e.textContent=UYARI.slice(0,6).join("\n")+(n>6?`\n…ve ${n-6} satır daha`:"");show("#warn",true)}
 const open=i=>save.all||i<=save.won;
 let sifirT=0;
