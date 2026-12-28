@@ -209,6 +209,7 @@ Zırh                                 = 1
 En uzak atış                         = 3050
 Bir tur daha: fiyat                  = 30
 Bir tur daha: çekme hakkı            = 1
+Bir tur daha: çevresine verdiği hak  = 1
 Antrenman: fiyat                     = 30
 Antrenman: atış başına artış         = 5
 Antrenman: en çok artış              = 100
