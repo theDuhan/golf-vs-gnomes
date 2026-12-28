@@ -813,7 +813,7 @@ Dalga arası süre          = 13
 Dalga ödülü yüzdesi       = 100
 Geliştirme fiyatı yüzdesi = 100
 
-[Bölüm 16: Ada]
+[Bölüm 16: Dans Pisti]
 Başlangıç parası          = 280
 Dalga sayısı              = 12
 İlk dalganın gücü         = 24
