@@ -44,7 +44,7 @@ Boss'un üsse verdiği hasar                   = 3        # boss üsse ulaşınc
 Cüce parçalarının kalma süresi               = 20
 
 [Golfçü]
-Saldırı         = 20
+Saldırı         = 10
 Menzil          = 135
 Saldırı aralığı = 0,625
 İtme            = 190
@@ -106,15 +106,15 @@ Sersemleten bomba: sersemletme süresi = 0,4
 
 [Influencer Top]
 Açıldığı bölüm                       = 4
-Fiyat                                = 50
+Fiyat                                = 60
 Can                                  = 60
 Zırh                                 = 0
 En uzak atış                         = 3050
-Düşürdüğü para                       = 6
+Düşürdüğü para                       = 4
 Para aralığı                         = 3
-Sponsor: fiyat                       = 45
+Sponsor: fiyat                       = 40
 Sponsor: para artışı                 = 60
-Ortak yayın: fiyat                   = 60
+Ortak yayın: fiyat                   = 180
 Ortak yayın: Influencer başına artış = 30
 Ortak yayın: alan                    = 260
 Reklam turu: fiyat                   = 25
@@ -131,7 +131,7 @@ Para konuşur: en çok ek hasar        = 45
 [Tuğla Top]
 Açıldığı bölüm                          = 8
 Fiyat                                   = 45
-Can                                     = 600
+Can                                     = 200
 Zırh                                    = 7
 En uzak atış                            = 2300
 Kalın duvar: fiyat                      = 30
@@ -145,14 +145,14 @@ Beton: yakın hasar azalması             = 40
 Yıkım topu: fiyat                       = 30
 Yıkım topu: çekme hakkı                 = 1
 Yıkım topu: çarpma hasarı artışı        = 100
-Dikenli tuğla: fiyat                    = 40
-Dikenli tuğla: geri verme yüzdesi       = 40
+Dikenli tuğla: fiyat                    = 30
+Dikenli tuğla: geri verme yüzdesi       = 100
 
 [Kanatlı Top]
 Açıldığı bölüm                 = 5
-Fiyat                          = 75
-Can                            = 60
-Saldırı                        = 5
+Fiyat                          = 85
+Can                            = 30
+Saldırı                        = 4
 Menzil                         = 440
 Saldırı aralığı                = 0,3571
 İtme                           = 0
@@ -162,9 +162,9 @@ Delici tüy: fiyat              = 30
 Delici tüy: hasar artışı       = 80
 Rüzgâr geçidi: fiyat           = 25
 Rüzgâr geçidi: çekme hakkı     = 1
-Keskin göz: fiyat              = 30
+Keskin göz: fiyat              = 50
 Keskin göz: menzil artışı      = 30
-Bulut üstü: fiyat              = 60
+Bulut üstü: fiyat              = 225
 Çevik kanat: fiyat             = 40
 Çevik kanat: hız artışı        = 50
 Seken tüy: fiyat               = 85
@@ -175,25 +175,25 @@ Seken tüy: seken atışın hasarı = 70
 Açıldığı bölüm                       = 6
 Fiyat                                = 60
 Can                                  = 100
-Saldırı                              = 26
+Saldırı                              = 22
 Menzil                               = 175
 Saldırı aralığı                      = 0,5
 İtme                                 = 0
 Zırh                                 = 0
 En uzak atış                         = 2650
-Soğuk el: fiyat                      = 40
-Soğuk el: saldırı artışı             = 60
-Hayalet geçidi: fiyat                = 45
-Hayalet geçidi: çarpma hasarı artışı = 80
+Soğuk el: fiyat                      = 75
+Soğuk el: saldırı artışı             = 55
+Hayalet geçidi: fiyat                = 105
+Hayalet geçidi: çarpma hasarı artışı = 120
 Hızlı ruh: fiyat                     = 70
 Hızlı ruh: hız artışı                = 30
-Hızlı ruh: menzil artışı             = 12
-Ürküntü: fiyat                       = 35
+Hızlı ruh: menzil artışı             = 20
+Ürküntü: fiyat                       = 60
 Ürküntü: korkutma ihtimali           = 15
-Ürküntü: korku süresi                = 1,2
-Yoğun sis: fiyat                     = 30
-Yoğun sis: can artışı                = 70
-Yoğun sis: menzil azalması           = 8
+Ürküntü: korku süresi                = 1,4
+Yoğun sis: fiyat                     = 25
+Yoğun sis: can artışı                = 100
+Yoğun sis: menzil azalması           = 50
 Saydam: fiyat                        = 70
 Saydam: kaçınma ihtimali             = 75
 
@@ -201,7 +201,7 @@ Saydam: kaçınma ihtimali             = 75
 Açıldığı bölüm                       = 7
 Fiyat                                = 35
 Can                                  = 60
-Saldırı                              = 10
+Saldırı                              = 15
 Menzil                               = 115
 Saldırı aralığı                      = 0,7143
 İtme                                 = 70
@@ -225,8 +225,8 @@ Gaz konuşması: kalıcı saldırı artışı = 20
 Açıldığı bölüm                       = 3
 Fiyat                                = 60
 Can                                  = 100
-Saldırı                              = 20
-Menzil                               = 175
+Saldırı                              = 12
+Menzil                               = 305
 Saldırı aralığı                      = 0,5
 İtme                                 = 0
 Zırh                                 = 0
@@ -239,10 +239,10 @@ Dört parça: parça sayısı             = 4
 Balçık: fiyat                        = 30
 Balçık: yavaşlatma yüzdesi           = 35
 Balçık: yavaşlatma süresi            = 1,25
-Vıcık: fiyat                         = 25
-Vıcık: saldırı yavaşlatması          = 40
+Vıcık: fiyat                         = 95
+Vıcık: saldırı yavaşlatması          = 75
 Vıcık: süre                          = 2
-Asit birikintisi: fiyat              = 25
+Asit birikintisi: fiyat              = 30
 Asit birikintisi: vuruş başına hasar = 9
 Asit birikintisi: asit süresi        = 6
 Asit birikintisi: asit alanı         = 84
@@ -619,7 +619,7 @@ Saldırı aralığı    = 1,25
 Zırh               = 0
 Yürüme hızı        = 25
 Para               = 26
-Sersemletme süresi = 1,5
+Sersemletme süresi = 0,5
 
 [Necromancer Cüce]
 Can             = 100
@@ -679,39 +679,39 @@ Para            = 170
 # ============================================================
 
 [Bölüm 1: Isınma Sahası]
-Başlangıç parası          = 120
+Başlangıç parası          = 54
 Dalga sayısı              = 5
 İlk dalganın gücü         = 10
 Her dalgada artış         = 4
 Dalga arası süre          = 13
-Dalga ödülü yüzdesi       = 100
+Dalga ödülü yüzdesi       = 50
 Geliştirme fiyatı yüzdesi = 100
 
 [Bölüm 2: Sürü Çayırı]
-Başlangıç parası          = 140
+Başlangıç parası          = 60
 Dalga sayısı              = 7
 İlk dalganın gücü         = 14
 Her dalgada artış         = 6
 Dalga arası süre          = 13
-Dalga ödülü yüzdesi       = 100
+Dalga ödülü yüzdesi       = 45
 Geliştirme fiyatı yüzdesi = 100
 
 [Bölüm 3: Barut Deposu]
-Başlangıç parası          = 180
+Başlangıç parası          = 60
 Dalga sayısı              = 9
 İlk dalganın gücü         = 16
 Her dalgada artış         = 5,2
 Dalga arası süre          = 13
-Dalga ödülü yüzdesi       = 100
+Dalga ödülü yüzdesi       = 25
 Geliştirme fiyatı yüzdesi = 100
 
 [Bölüm 4: Bereketli Vadi]
-Başlangıç parası          = 120
-Dalga sayısı              = 11
-İlk dalganın gücü         = 6
-Her dalgada artış         = 0,5
-Dalga arası süre          = 15
-Dalga ödülü yüzdesi       = 30
+Başlangıç parası          = 60
+Dalga sayısı              = 13
+İlk dalganın gücü         = 5
+Her dalgada artış         = 5
+Dalga arası süre          = 23
+Dalga ödülü yüzdesi       = 5
 Geliştirme fiyatı yüzdesi = 100
 
 [Bölüm 5: Göl Kenarı]
@@ -742,12 +742,12 @@ Dalga ödülü yüzdesi       = 100
 Geliştirme fiyatı yüzdesi = 100
 
 [Bölüm 8: Taş Ocağı]
-Başlangıç parası          = 150
-Dalga sayısı              = 7
+Başlangıç parası          = 140
+Dalga sayısı              = 9
 İlk dalganın gücü         = 13
-Her dalgada artış         = 4
+Her dalgada artış         = 6
 Dalga arası süre          = 13
-Dalga ödülü yüzdesi       = 100
+Dalga ödülü yüzdesi       = 80
 Geliştirme fiyatı yüzdesi = 100
 
 [Bölüm 9: Kestirme]
