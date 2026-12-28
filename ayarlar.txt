@@ -57,7 +57,7 @@ Saldırı aralığı = 0,625
 Açıldığı bölüm                       = 1        # mağazaya geldiği bölüm: 1 = baştan açık, 99 = hiç gelmez
 Fiyat                                = 50       # mağazadaki fiyatı
 Can                                  = 100
-Saldırı                              = 20
+Saldırı                              = 15
 Menzil                               = 175
 Saldırı aralığı                      = 0,5
 İtme                                 = 70
@@ -106,14 +106,14 @@ Sersemleten bomba: sersemletme süresi = 0,4
 
 [Influencer Top]
 Açıldığı bölüm                       = 4
-Fiyat                                = 60
+Fiyat                                = 30
 Can                                  = 60
 Zırh                                 = 0
 En uzak atış                         = 3050
 Düşürdüğü para                       = 4
 Para aralığı                         = 3
-Sponsor: fiyat                       = 40
-Sponsor: para artışı                 = 60
+Sponsor: fiyat                       = 35
+Sponsor: para artışı                 = 100
 Ortak yayın: fiyat                   = 180
 Ortak yayın: Influencer başına artış = 30
 Ortak yayın: alan                    = 260
@@ -132,7 +132,7 @@ Para konuşur: en çok ek hasar        = 45
 Açıldığı bölüm                          = 8
 Fiyat                                   = 45
 Can                                     = 200
-Zırh                                    = 7
+Zırh                                    = 4
 En uzak atış                            = 2300
 Kalın duvar: fiyat                      = 30
 Kalın duvar: can artışı                 = 60
@@ -176,7 +176,7 @@ Açıldığı bölüm                       = 6
 Fiyat                                = 60
 Can                                  = 100
 Saldırı                              = 22
-Menzil                               = 175
+Menzil                               = 205
 Saldırı aralığı                      = 0,5
 İtme                                 = 0
 Zırh                                 = 0
@@ -226,7 +226,7 @@ Açıldığı bölüm                       = 3
 Fiyat                                = 60
 Can                                  = 100
 Saldırı                              = 12
-Menzil                               = 305
+Menzil                               = 255
 Saldırı aralığı                      = 0,5
 İtme                                 = 0
 Zırh                                 = 0
@@ -305,9 +305,9 @@ Adanmış: iyileşme artışı                 = 100
 
 [Dondurma Top]
 Açıldığı bölüm                    = 9
-Fiyat                             = 50
-Can                               = 170
-Menzil                            = 270      # yavaşlatma alanı
+Fiyat                             = 30
+Can                               = 340
+Menzil                            = 310      # yavaşlatma alanı
 Zırh                              = 0
 En uzak atış                      = 2300
 Yavaşlatma yüzdesi                = 50
@@ -321,7 +321,7 @@ Külah fırlatır: saldırı aralığı   = 0,5556
 Donmuş hedef: fiyat               = 45
 Donmuş hedef: yavaşlama etkisi    = 100
 Bir top daha: fiyat               = 30
-Bir top daha: iyileştirme yüzdesi = 25
+Bir top daha: iyileştirme yüzdesi = 30
 Bir top daha: alan                = 280
 Beyin donması: fiyat              = 55
 Beyin donması: sersemletme süresi = 1
@@ -350,11 +350,11 @@ Kalkan duvarı: asker başına zırh = 1
 
 [Sniper Top]
 Açıldığı bölüm                 = 12
-Fiyat                          = 100
+Fiyat                          = 120
 Can                            = 35
-Saldırı                        = 32
+Saldırı                        = 100
 Menzil                         = sonsuz
-Saldırı aralığı                = 3,333
+Saldırı aralığı                = 6
 İtme                           = 200
 Zırh                           = 0
 En uzak atış                   = 3400
@@ -363,7 +363,7 @@ Hızlı şarjör: hız artışı       = 80
 Zayıfı seçer: fiyat            = 30
 Zayıfı seçer: saldırı azalması = 20
 Yüksek ayak: fiyat             = 75
-Termal dürbün: fiyat           = 30
+Termal dürbün: fiyat           = 120
 Ağır mermi: fiyat              = 80
 Ağır mermi: saldırı artışı     = 60
 Dev avcısı: fiyat              = 60
@@ -373,7 +373,7 @@ Dev avcısı: sersemletme süresi = 1
 Açıldığı bölüm                    = 13
 Fiyat                             = 70
 Can                               = 210
-Saldırı                           = 45
+Saldırı                           = 25
 Menzil                            = 140
 Saldırı aralığı                   = 0,4167
 İtme                              = 320
@@ -453,16 +453,16 @@ Saldırı aralığı                       = 0,7143
 İtme                                  = 0
 Zırh                                  = 0
 En uzak atış                          = 2650
-Çekme hakkı: fiyat                    = 30
+Çekme hakkı: fiyat                    = 70
 Çekme hakkı: çekme hakkı              = 1
-Hisse: fiyat                          = 90
-Taklit: fiyat                         = 45
-Bileşik faiz: fiyat                   = 35
-Bileşik faiz: saniyede saldırı artışı = 0,24
-Değer kazanır: fiyat                  = 35
-Değer kazanır: saniyede bedel artışı  = 1,4
-Toplu satış: fiyat                    = 45
-Toplu satış: satış fiyatı artışı      = 60
+Hisse: fiyat                          = 200
+Taklit: fiyat                         = 100
+Bileşik faiz: fiyat                   = 250
+Bileşik faiz: saniyede saldırı artışı = 0,33
+Değer kazanır: fiyat                  = 60
+Değer kazanır: saniyede bedel artışı  = 1
+Toplu satış: fiyat                    = 100
+Toplu satış: satış fiyatı artışı      = 100
 
 [Kaya Top]
 Açıldığı bölüm                       = 18
@@ -495,7 +495,7 @@ Açıldığı bölüm                      = 19
 Fiyat                               = 150
 Can                                 = 100
 Saldırı                             = 7
-Menzil                              = 265
+Menzil                              = 352
 Saldırı aralığı                     = 0,5
 İtme                                = 0
 Zırh                                = 0
@@ -576,7 +576,7 @@ Dans alanı          = 240
 [Uçan Cüce]
 Can             = 100
 Saldırı         = 8
-Menzil          = 160
+Menzil          = 140
 Saldırı aralığı = 0,5
 Zırh            = 0
 Yürüme hızı     = 38
@@ -706,8 +706,8 @@ Dalga ödülü yüzdesi       = 25
 Geliştirme fiyatı yüzdesi = 100
 
 [Bölüm 4: Bereketli Vadi]
-Başlangıç parası          = 60
-Dalga sayısı              = 13
+Başlangıç parası          = 50
+Dalga sayısı              = 20
 İlk dalganın gücü         = 5
 Her dalgada artış         = 5
 Dalga arası süre          = 23
@@ -715,7 +715,7 @@ Dalga ödülü yüzdesi       = 5
 Geliştirme fiyatı yüzdesi = 100
 
 [Bölüm 5: Göl Kenarı]
-Başlangıç parası          = 160
+Başlangıç parası          = 85
 Dalga sayısı              = 8
 İlk dalganın gücü         = 12
 Her dalgada artış         = 5
@@ -724,7 +724,7 @@ Dalga ödülü yüzdesi       = 100
 Geliştirme fiyatı yüzdesi = 100
 
 [Bölüm 6: Hayalet Kulesi]
-Başlangıç parası          = 170
+Başlangıç parası          = 60
 Dalga sayısı              = 9
 İlk dalganın gücü         = 16
 Her dalgada artış         = 5
@@ -751,7 +751,7 @@ Dalga ödülü yüzdesi       = 80
 Geliştirme fiyatı yüzdesi = 100
 
 [Bölüm 9: Kestirme]
-Başlangıç parası          = 200
+Başlangıç parası          = 90
 Dalga sayısı              = 10
 İlk dalganın gücü         = 18
 Her dalgada artış         = 6
@@ -760,7 +760,7 @@ Dalga ödülü yüzdesi       = 100
 Geliştirme fiyatı yüzdesi = 100
 
 [Bölüm 10: Zıpzıp Parkuru]
-Başlangıç parası          = 200
+Başlangıç parası          = 70
 Dalga sayısı              = 10
 İlk dalganın gücü         = 18
 Her dalgada artış         = 6
@@ -769,7 +769,7 @@ Dalga ödülü yüzdesi       = 100
 Geliştirme fiyatı yüzdesi = 100
 
 [Bölüm 11: Taş Yağmuru]
-Başlangıç parası          = 220
+Başlangıç parası          = 100
 Dalga sayısı              = 11
 İlk dalganın gücü         = 18
 Her dalgada artış         = 5,5
@@ -778,16 +778,16 @@ Dalga ödülü yüzdesi       = 100
 Geliştirme fiyatı yüzdesi = 100
 
 [Bölüm 12: Uzak Kıyı]
-Başlangıç parası          = 230
+Başlangıç parası          = 120
 Dalga sayısı              = 11
 İlk dalganın gücü         = 18
-Her dalgada artış         = 5,5
+Her dalgada artış         = 3
 Dalga arası süre          = 13
 Dalga ödülü yüzdesi       = 100
 Geliştirme fiyatı yüzdesi = 100
 
 [Bölüm 13: Dar Geçit]
-Başlangıç parası          = 240
+Başlangıç parası          = 70
 Dalga sayısı              = 11
 İlk dalganın gücü         = 22
 Her dalgada artış         = 6
@@ -796,7 +796,7 @@ Dalga ödülü yüzdesi       = 100
 Geliştirme fiyatı yüzdesi = 100
 
 [Bölüm 14: Stadyum]
-Başlangıç parası          = 250
+Başlangıç parası          = 150
 Dalga sayısı              = 11
 İlk dalganın gücü         = 22
 Her dalgada artış         = 6,5
@@ -805,7 +805,7 @@ Dalga ödülü yüzdesi       = 100
 Geliştirme fiyatı yüzdesi = 100
 
 [Bölüm 15: Kum Fırtınası]
-Başlangıç parası          = 260
+Başlangıç parası          = 70
 Dalga sayısı              = 12
 İlk dalganın gücü         = 24
 Her dalgada artış         = 6,5
@@ -823,7 +823,7 @@ Dalga ödülü yüzdesi       = 100
 Geliştirme fiyatı yüzdesi = 100
 
 [Bölüm 17: Enflasyon]
-Başlangıç parası          = 300
+Başlangıç parası          = 100
 Dalga sayısı              = 12
 İlk dalganın gücü         = 24
 Her dalgada artış         = 7
@@ -832,7 +832,7 @@ Dalga ödülü yüzdesi       = 100
 Geliştirme fiyatı yüzdesi = 200
 
 [Bölüm 18: Mezarlık]
-Başlangıç parası          = 300
+Başlangıç parası          = 105
 Dalga sayısı              = 12
 İlk dalganın gücü         = 22
 Her dalgada artış         = 6
@@ -841,7 +841,7 @@ Dalga ödülü yüzdesi       = 100
 Geliştirme fiyatı yüzdesi = 100
 
 [Bölüm 19: Kuşatma]
-Başlangıç parası          = 330
+Başlangıç parası          = 150
 Dalga sayısı              = 13
 İlk dalganın gücü         = 28
 Her dalgada artış         = 9
@@ -850,7 +850,7 @@ Dalga ödülü yüzdesi       = 100
 Geliştirme fiyatı yüzdesi = 100
 
 [Bölüm 20: Son Delik]
-Başlangıç parası          = 380
+Başlangıç parası          = 150
 Dalga sayısı              = 16
 İlk dalganın gücü         = 28
 Her dalgada artış         = 8
