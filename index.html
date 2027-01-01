@@ -39,7 +39,7 @@ button:hover:not(:disabled)::before{filter:url(#torn) brightness(1.08)}button:ac
 .veil{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:rgb(27 18 48/.6);z-index:5;overflow-y:auto}
 .box{padding:28px;max-width:480px;width:100%;margin:auto;color:var(--ink);--b:var(--paper);--e:var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-canvas#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;cursor:grab}canvas#cv:active{cursor:grabbing}
+canvas.ek{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none}canvas#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;cursor:grab}canvas#cv:active{cursor:grabbing}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -432,10 +432,11 @@ const flat=(x,p,c)=>{x.fillStyle=c;x.fill(p)};
 /* her sprite: titrek kenar, düzensiz kâğıt payı */
 function wobble(c,amp,seed){const w=c.width,h=c.height,x=c.getContext("2d"),s=x.getImageData(0,0,w,h),d=x.createImageData(w,h),a=s.data,b=d.data;for(let j=0;j<h;j++)for(let i=0;i<w;i++){const q=((j+seed*37)%NF)*NF+(i+seed*53)%NF,u=clamp(i+(NA[q]-.5)*amp*2,0,w-1.01),v=clamp(j+(NB2[q]-.5)*amp*2,0,h-1.01),x0=u|0,y0=v|0,fx=u-x0,fy=v-y0,p=(y0*w+x0)*4,o=(j*w+i)*4,w0=(1-fx)*(1-fy),w1=fx*(1-fy),w2=(1-fx)*fy,w3=fx*fy,A=a[p+3]*w0+a[p+7]*w1+a[p+w*4+3]*w2+a[p+w*4+7]*w3;if(A<1)continue;for(let k=0;k<3;k++)b[o+k]=(a[p+k]*a[p+3]*w0+a[p+4+k]*a[p+7]*w1+a[p+w*4+k]*a[p+w*4+3]*w2+a[p+w*4+4+k]*a[p+w*4+7]*w3)/A;b[o+3]=A}x.putImageData(d,0,0)}
 const SP={},K=3;let seedN=1;
-const tint=(c,col)=>{const[o,x]=mk(c.width,c.height);x.drawImage(c,0,0);x.globalCompositeOperation="source-in";x.fillStyle=col;x.fillRect(0,0,o.width,o.height);return o};
+/* q: gölge ve parlama kopyaları küçük tutulur, yoksa ekran kartı belleğinin üçte ikisini onlar yer */
+const tint=(c,col,q=1)=>{const[o,x]=mk(c.width*q,c.height*q);x.drawImage(c,0,0,o.width,o.height);x.globalCompositeOperation="source-in";x.fillStyle=col;x.fillRect(0,0,o.width,o.height);return o};
 function bake(key,w,h,ox,oy,fn,o={}){if(SP[key])return SP[key];const k=o.k||K,[a,ax]=mk(w,h,k),sd=seedN++;DB=rng(sd*131+7);ax.translate(ox,oy);fn(ax);ax.setTransform(k,0,0,k,0,0);if(o.tex!==0){const[m,mx]=mk(a.width,a.height);mx.drawImage(a,0,0);texture(ax,w,h,o.tex||.62,"soft-light",.36);ax.globalCompositeOperation="destination-in";ax.drawImage(m,0,0,w,h);ax.globalCompositeOperation="source-over"}wobble(a,(o.wob??.95)*k,sd);
   const[b,bx]=mk(w,h,k),bw=o.edge??3.7;if(bw){const e=tint(a,PAPER),n=noise(sd*13+5,[2,3,5,7]);for(let q=1;q>0;q-=.5)for(let i=0;i<30;i++){const t=i/30,r=bw*q*(1+.42*n(t));bx.drawImage(e,Math.cos(t*TAU)*r,Math.sin(t*TAU)*r,w,h)}}
-  bx.drawImage(a,0,0,w,h);const s={c:gpu(b),w,h,ox,oy};s.sh=gpu(tint(b,"#241640"));s.fl=gpu(tint(b,"#fff6df"));return SP[key]=s}
+  bx.drawImage(a,0,0,w,h);const s={c:gpu(b),w,h,ox,oy};s.sh=gpu(tint(b,"#241640",1/3));s.fl=gpu(tint(b,"#fff6df",.5));return SP[key]=s}
 /* ekrana her karede çizilecek kopya ekran kartında dursun */
 const gpu=c=>{const o=document.createElement("canvas");o.width=c.width;o.height=c.height;o.getContext("2d").drawImage(c,0,0);return o};
 function put(x,s,px,py,sx=1,sy=sx,rot=0,img=s.c){x.save();x.translate(px,py);if(rot)x.rotate(rot);x.scale(sx,sy);x.drawImage(img,-s.ox,-s.oy,s.w,s.h);x.restore()}
@@ -992,7 +993,7 @@ const bagSprite=()=>bake("bag",80,150,40,140,x=>{for(const[a,h,c]of[[-9,-126,"#b
 const flagSprite=()=>bake("pole",90,190,20,180,x=>{staff(x,0,0,168,"#fffaf0");part(x,bl(3,-168,30,-176,64,-164,52,-150,62,-136,32,-142,3,-134),"#d8413a",{sh:bl(30,-178,68,-168,62,-132,30,-142),dab:4,box:[6,-170,50,34]});flat(x,el(26,-154,8),"#fffaf0");inkS(x,el(26,-154,8),1.8);flat(x,el(24,-156,1.500),INKC);flat(x,el(29,-152,1.500),INKC)});
 const treeSprite=i=>bake("tree"+i,190,220,95,196,x=>{const r=rng(i*77+5);part(x,bl(-10,4,-7,-50,-14,-86,14,-86,8,-50,13,4,0,0),"#6b4a44",{sh:bl(2,-90,20,-80,16,8,2,4),dab:4,box:[-10,-80,20,80]});const c=["#3f7f68","#5a9a62","#8d6fa8"][i%3],b=[];for(let q=0;q<9;q++){const a=q/9*TAU,R=48+r()*14;b.push(Math.cos(a)*R,-118+Math.sin(a)*R*.86);const e=a+.35,Q=34+r()*8;b.push(Math.cos(e)*Q*1.15,-118+Math.sin(e)*Q)}part(x,bl(...b),c,{sh:bl(6,-176,60,-150,66,-90,20,-66,30,-110),dab:46,box:[-60,-176,116,110]});for(let q=0;q<7;q++){const a=-42+r()*70,d=-160+r()*70;li(x,1.8,a,d,a+7,d-5,a+14,d)}});
 /* --- deniz, uçurum, zemin, çim yol --- */
-const sc=document.createElement("canvas"),cx=sc.getContext("2d"),bg=document.createElement("canvas");let bgDirty=true,V={s:1,x:0,y:0,d:1,w:0,h:0};
+let sc=document.createElement("canvas"),cx=sc.getContext("2d"),bg=document.createElement("canvas"),bgDirty=true,V={s:1,x:0,y:0,d:1,w:0,h:0};
 let DS=1;function dabs(x,n,box,cols,r,al,l0,l1,w0,w1,ang=(a,b)=>-.35+Math.sin(a*.006+b*.004)*.7){l0*=DS;l1*=DS;w0*=DS;w1*=DS;for(let i=0;i<n;i++){const a=box[0]+r()*box[2],b=box[1]+r()*box[3],q=ang(a,b)+(r()-.5)*.5,l=l0+r()*(l1-l0);x.globalAlpha=al*(.4+r()*.6);x.strokeStyle=cols[r()*cols.length|0];x.lineWidth=w0+r()*(w1-w0);x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(a+Math.cos(q)*l*.5,b+Math.sin(q)*l*.5-l*.08,a+Math.cos(q)*l,b+Math.sin(q)*l);x.stroke()}x.globalAlpha=1}
 function island(off,amp,seed,dy=0){const n=noise(seed,[5,8,13,21,34,55,89],.82),ed=S.edge,o=s=>s==="su"?-3:off.max,L=P.x0-(ed.l==="su"?off.su:off.g),R=P.x1+(ed.r==="su"?off.su:off.g),T=P.y0-(ed.u==="su"?off.su:off.g),B=P.y1+(ed.d==="su"?off.su:off.g),w=R-L,h=B-T,r=46,N=520,p=new Path2D(),PP=2*(w+h);for(let i=0;i<=N;i++){const t=(i%N)/N;let d=t*PP,a,b;if(d<w){a=L+d;b=T}else if((d-=w)<h){a=R;b=T+d}else if((d-=h)<w){a=R-d;b=B}else{d-=w;a=L;b=B-d}const c=clamp(a,L+r,R-r),e=clamp(b,T+r,B-r);let nx=a-c,ny=b-e;const l=hyp(nx,ny)||1;nx/=l;ny/=l;const z=n(t)*amp;p.lineTo(c+nx*(r+z),e+ny*(r+z)+dy)}p.closePath();return p}
 function ribbon(h,seed,dy=0){const n=noise(seed,[7,13,23,41,67,113],.8),p=new Path2D(),R=S.route;let acc=0;for(let i=1;i<R.length;i++){const a=R[i-1],b=R[i],l=hyp(b[0]-a[0],b[1]-a[1]),k=Math.max(1,Math.round(l/7));for(let j=0;j<k;j++){const t=j/k,X=a[0]+(b[0]-a[0])*t,Y=a[1]+(b[1]-a[1])*t+dy,r=h+n((acc+l*t)/2600)*h*.3;p.moveTo(X+r,Y);p.arc(X,Y,r,0,TAU)}acc+=l}const e=(x,y,rx,ry,sd)=>{const m=noise(sd,[3,5,9,14,23]);for(let i=0;i<=120;i++){const t=i/120,z=1+m(t)*.07,X=x+Math.cos(t*TAU)*rx*z,Y=y+Math.sin(t*TAU)*ry*z+dy;i?p.lineTo(X,Y):p.moveTo(X,Y)}p.closePath()};e(TEE.x+(S.ters?-34:34),TEE.y+20,h*2.25,h*1.55,seed+3);e(GATE[0]+4,GATE[1]+16,h*1.5,h*1.2,seed+4);return p}
@@ -1071,7 +1072,7 @@ function drawGnome(x,g){const s=gnomeSprite(g.k),T=g.t;const G=GSC*(g.sc||1);let
   if(g.go){const f=g.k==="hizli"||g.charge>0?17:9;rot=Math.sin(T*f)*.1;y-=Math.abs(Math.sin(T*f))*6}else if(!g.born)sy*=1+Math.sin(T*3)*.012;if(g.fly)rot+=Math.sin(T*2.2)*.07;
   if(g.dance){rot=Math.sin(T*8)*.2;y-=Math.abs(Math.sin(T*8))*13;sx=G*Math.cos(T*4)||.05}if(g.wind>0){rot=-.26*g.face;sy*=.92}if(g.cast>0)y-=3+Math.sin(T*24)*1.500;if(g.lunge>0)rot+=g.face*g.lunge*1.900;if(g.stun>0&&!(g.born>0))rot=.24+Math.sin(T*20)*.04;
   if(!g.wet)cast(x,s,g.x,g.y+4,sx,sy,g.fly?.2:.32);y-=lift;x.save();if(g.wet){x.beginPath();x.rect(g.x-90,g.y-170,180,162);x.clip();y+=20+Math.sin(T*6)*2}
-  put(x,s,g.x,y,sx,sy,rot);if(g.flash>0){x.globalAlpha=.72;put(x,s,g.x,y,sx,sy,rot,s.fl);x.globalAlpha=1}else if(g.burn>0||g.zehir>0||g.goo>0||g.sl>0){x.globalAlpha=.36;const n=g.burn>0?"ates":g.zehir>0||g.goo>0?"zehir":"ice",c=s[n]||(s[n]=gpu(tint(s.c,{ates:"#ff8a3d",zehir:"#9fe04a",ice:"#8fdcf2"}[n])));put(x,s,g.x,y,sx,sy,rot,c);x.globalAlpha=1}x.restore();
+  put(x,s,g.x,y,sx,sy,rot);if(g.flash>0){x.globalAlpha=.72;put(x,s,g.x,y,sx,sy,rot,s.fl);x.globalAlpha=1}else if(g.burn>0||g.zehir>0||g.goo>0||g.sl>0){x.globalAlpha=.36;const n=g.burn>0?"ates":g.zehir>0||g.goo>0?"zehir":"ice",c=s[n]||(s[n]=gpu(tint(s.c,{ates:"#ff8a3d",zehir:"#9fe04a",ice:"#8fdcf2"}[n],.5)));put(x,s,g.x,y,sx,sy,rot,c);x.globalAlpha=1}x.restore();
   if(g.wet){handRing(x,g.x,g.y-6,26+Math.sin(T*6)*3,"rgb(255 250 240/.8)",3,T)}const top=y-GTALL[g.k]*G;if(g.burn>0&&Math.random()<.25)FXF.puff(g.x+rnd(-12,12),y-rnd(10,60)*(g.sc||1),1,pick(["#ff8a3d","#ffd34d"]),8);
   if(g.dance){lineP(x,INKC,3,g.x,top-46,g.x,top-24);x.fillStyle=INKC;x.beginPath();x.arc(g.x,top-12,16,0,TAU);x.fill();x.fillStyle="#d5d0e2";x.beginPath();x.arc(g.x,top-12,13,0,TAU);x.fill();for(let i=0;i<9;i++){x.fillStyle=["#e8639f","#4fb4d8","#ffd34d","#fffaf0"][(i+(T*7|0))%4];x.fillRect(g.x-9+i%3*6.500,top-21+(i/3|0)*6.500,4.800,4.800)}}
   if(g.cast>0){const c=g.k==="kum"?"#ffe08a":"#7dffa8",p=1-g.cast/1.5;handRing(x,g.x,g.y,24+p*30,c,5,T);for(let i=0;i<5;i++){const a=T*4+i*1.257;star(x,g.x+Math.cos(a)*(36+p*10),g.y-34+Math.sin(a)*16-p*20,6,c,3)}}
@@ -1154,15 +1155,27 @@ vec4 g=texture2D(n,q/256.),b=texture2D(n,vec2(q.x*.8+q.y*.45,q.y*.9-q.x*.3)/256.
 l=L(c);c=mix(c,c*vec3(1.05,1.,.89)+vec3(.02,.012,0.),smoothstep(.35,.95,l));c=mix(vec3(.105,.07,.165)+c*.9,c,smoothstep(0.,.42,l));c=mix(vec3(L(c)),c,1.12-.26*slow);
 vec2 w=p/r;float sh=smoothstep(.5,.78,texture2D(n,vec2(dot(q,vec2(-.52,.85))*.0011+time*.004,.31)).r)*(1.-smoothstep(.1,1.25,w.x*.75+w.y*.9));c+=sh*vec3(.12,.1,.05);
 vec2 v=w-.5;float d=dot(v,v);c*=1.-smoothstep(.2,.62,d)*(.42+.3*slow);c=mix(c,c*vec3(.82,.88,1.12),slow*.7);gl_FragColor=vec4(c,1.);}`;
-function initGL(){gl=cv.getContext("webgl",{alpha:false,antialias:false,powerPreference:"high-performance"});if(!gl){plain=cv.getContext("2d");return}
-  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(p));gl=null;return}
+/* Görüntü ayrı bir tuvalde (ek) durur, #cv yalnızca fare ve dokunma içindir.
+   Ekran kartı bağlantısı her an kopabilir (sürücü sıfırlanır, bilgisayar uyur, iki ekran kartlı dizüstü kart değiştirir). Kopan tuval düzelmeyebilir ve beyaz kalır;
+   o yüzden hemen atılır, oyun süzgeçsiz düz çizimle sürer, birkaç saniye sonra ekran kartı yeniden denenir. On dakikada üç kez koparsa bir hafta düz çizimde kalır */
+let ek=null,kopma=[];
+function tuval(){const c=document.createElement("canvas");c.className="ek";c.setAttribute("aria-hidden","true");c.width=sc.width;c.height=sc.height;if(ek)ek.replaceWith(c);else cv.before(c);return ek=c}
+function duz(){gl=null;plain=tuval().getContext("2d",{alpha:false})}
+function koptu(){if(!gl)return;duz();const n=Date.now();kopma=kopma.filter(t=>n-t<6e5);kopma.push(n);for(const t of[250,1500,4000])setTimeout(tazele,t);
+  if(kopma.length<3)setTimeout(()=>{if(!gl)initGL()},kopma.length*4000-1000);else{save.duz=n;keep()}}
+/* aynı kopma, ekran kartında duran hazır resimleri de silebilir: boşalanlar yeniden çizilir */
+const mini=mk(8,8)[1],bosMu=c=>{if(!c.width)return true;mini.clearRect(0,0,8,8);mini.drawImage(c,0,0,8,8);const d=mini.getImageData(0,0,8,8).data;for(let i=3;i<256;i+=4)if(d[i])return false;return true};
+let bozukSay=0;function tazele(){if(cx.isContextLost?.()){if(++bozukSay<3)return void setTimeout(tazele,1000);sc=document.createElement("canvas");cx=sc.getContext("2d",{willReadFrequently:true});bg=document.createElement("canvas");izle();fit()}bozukSay=0;
+  if(Object.values(SP).some(s=>s.c&&bosMu(s.c)))for(const k in SP)delete SP[k];if(bosMu(bg))bgDirty=true}
+const izle=()=>{for(const c of[sc,bg])c.addEventListener("contextrestored",()=>{for(const t of[50,1000])setTimeout(tazele,t)})};izle();
+function initGL(){if(save.duz&&Date.now()-save.duz<6048e5)return duz();const ekran=tuval();gl=ekran.getContext("webgl",{alpha:false,antialias:false});if(!gl)return duz();plain=null;ekran.addEventListener("webglcontextlost",()=>{if(ek===ekran)koptu()});
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){const y=gl.getProgramInfoLog(p);duz();console.warn(y);return}
   gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(p,"a");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);for(const n of["t","n","r","k","time","slow","boil"])UN[n]=gl.getUniformLocation(p,n);
   const N=256,d=new Uint8Array(N*N*4),r=rng(77),f1=field(N,14,3),f2=field(N,14,9),f3=field(N,64,21),[gc,gx]=mk(N,N);gx.drawImage(gouache(),0,0,512,512,0,0,N,N);const gd=gx.getImageData(0,0,N,N).data;for(let i=0;i<N*N;i++){d[i*4]=f1[i]*255;d[i*4+1]=f2[i]*255;d[i*4+2]=clamp(f3[i]*.55+r()*.45,0,1)*255;d[i*4+3]=gd[i*4]}
   const tx=(u,w)=>{gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,w);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,w)};
-  tx(1,gl.REPEAT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,N,N,0,gl.RGBA,gl.UNSIGNED_BYTE,d);tx(0,gl.CLAMP_TO_EDGE);gl.uniform1i(UN.t,0);gl.uniform1i(UN.n,1);
-  cv.addEventListener("webglcontextlost",e=>{e.preventDefault()});cv.addEventListener("webglcontextrestored",()=>initGL())}
-function present(){if(!gl){plain&&plain.drawImage(sc,0,0);return}gl.viewport(0,0,cv.width,cv.height);gl.activeTexture(gl.TEXTURE0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,sc);gl.uniform2f(UN.r,cv.width,cv.height);gl.uniform1f(UN.k,V.d*clamp(V.s,.55,1.3));gl.uniform1f(UN.time,S.t);gl.uniform1f(UN.slow,mode==="menu"?0:clamp(1.080-S.ts*1.080,0,1));gl.uniform1f(UN.boil,calm?0:Math.floor(performance.now()/170)%4);gl.drawArrays(gl.TRIANGLES,0,3)}
-let quality=1;function fit(){const w=innerWidth,h=innerHeight,d=Math.min(2,devicePixelRatio||1,2560/w)*quality,menu=mode==="menu";cv.width=sc.width=Math.round(w*d);cv.height=sc.height=Math.round(h*d);let s,x,y;
+  tx(1,gl.REPEAT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,N,N,0,gl.RGBA,gl.UNSIGNED_BYTE,d);tx(0,gl.CLAMP_TO_EDGE);gl.uniform1i(UN.t,0);gl.uniform1i(UN.n,1)}
+function present(){if(gl&&gl.isContextLost())koptu();if(!gl){plain&&plain.drawImage(sc,0,0);return}gl.viewport(0,0,ek.width,ek.height);gl.activeTexture(gl.TEXTURE0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,sc);gl.uniform2f(UN.r,ek.width,ek.height);gl.uniform1f(UN.k,V.d*clamp(V.s,.55,1.3));gl.uniform1f(UN.time,S.t);gl.uniform1f(UN.slow,mode==="menu"?0:clamp(1.080-S.ts*1.080,0,1));gl.uniform1f(UN.boil,calm?0:Math.floor(performance.now()/170)%4);gl.drawArrays(gl.TRIANGLES,0,3)}
+let quality=1;function fit(){const w=innerWidth,h=innerHeight,d=Math.min(2,devicePixelRatio||1,2560/w)*quality,menu=mode==="menu";sc.width=Math.round(w*d);sc.height=Math.round(h*d);if(ek){ek.width=sc.width;ek.height=sc.height}let s,x,y;
   if(menu){s=Math.max(w/W,h*.86/H);x=(w-W*s)/2;y=Math.min(0,(h*.62-H*s)/2)}
   else{const e=document.querySelector(mode==="lab"?"#lab":"#bar"),top=h<480?46:58,low=e&&!e.hidden?e.offsetHeight:100,X0=P.x0-36,X1=P.x1+36,Y0=P.y0-32,Y1=P.y1+30;s=Math.min(w/(X1-X0),(h-top-low)/(Y1-Y0));x=(w-(X0+X1)*s)/2;y=top+(h-top-low-(Y1-Y0)*s)/2-Y0*s}
   V={s,x,y,d,w,h};bgDirty=true}
@@ -1539,7 +1552,8 @@ async function dengeAc(){yayinAl();if(!DENGE)return;const m=(location.search+loc
 /* ============ 9. DÖNGÜ ============ */
 let prev=0,slowF=16,frames=0;function frame(now){requestAnimationFrame(frame);const raw=now-prev,dt=Math.min(.05,raw/1000||0);prev=now;
   /* yavaş bilgisayarda çözünürlüğü kendiliğinden düşür */
-  if(raw<200){slowF=slowF*.97+raw*.03;if(++frames>90&&slowF>27&&quality>.55){quality*=.8;frames=0;slowF=16;fit()}}tick(dt);paint();present();hud()}
+  if(raw<200){slowF=slowF*.97+raw*.03;if(++frames>90&&slowF>27&&quality>.55){quality*=.8;frames=0;slowF=16;fit()}}
+  /* ekran kartı o an çöktüyse sahne görünmez: tek başına oynarken görüntü gelene kadar oyun beklesin */if(NET||!cx.isContextLost?.())tick(dt);paint();present();hud()}
 function tick(dt){if(paused||(dAcik&&dDur&&mode!=="menu"&&!NET)){NET?.tik?.(0);return}pull();klavye(dt);const co=S.n>1,ai=S.pl.some(p=>p.aim&&p.aim.can!==false&&!p.aim.idle);
   if(!NET?.guest){const to=S.over?.45:ai?(co?RULE.coopAim:RULE.aimTime):S.sel&&!co?RULE.panelTime:1;S.ts+=(to-S.ts)*Math.min(1,dt*(to<S.ts?11:7))}
   for(const o of S.gnomes)o.flash-=dt;for(const o of S.balls)o.flash-=dt;for(const p of S.pl){p.swing-=dt*Math.max(.35,S.ts);if(p.teeIn>0)p.teeIn-=dt*1.600}
